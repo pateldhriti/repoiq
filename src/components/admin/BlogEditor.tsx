@@ -7,6 +7,7 @@ import { Save, Send, Eye, Edit3, ArrowLeft, Image as ImageIcon, Globe, Lock, Tag
 import Link from "next/link";
 import { savePostAction } from "@/app/admin/blog/actions";
 import { useRouter } from "next/navigation";
+import { activateOnEnterOrSpace } from "@/lib/a11y";
 
 interface BlogEditorProps {
   initialPost?: Partial<BlogPost>;
@@ -21,7 +22,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
     content: "",
     category: "Engineering",
     image: "/assets/landing_page.png",
-    author: "RepoMind Engineering",
+    author: "RepoIQ Engineering",
     published: false,
     keywords: "",
     ...initialPost
@@ -104,6 +105,8 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
     const file = e.target.files?.[0];
     if (file) await uploadImage(file);
   };
+
+  const openCoverImagePicker = () => document.getElementById('image-upload')?.click();
 
   const uploadImage = async (file: File, target: "cover" | "content" = "cover") => {
     if (!file.type.startsWith('image/')) {
@@ -214,7 +217,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
           {!isPreview && (
             <div className="space-y-2">
               <div className="flex items-center justify-between pl-1">
-                <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Content (Markdown)</label>
+                <label htmlFor="content-textarea" className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Content (Markdown)</label>
                 {/* Toolbar */}
                 <div className="flex items-center gap-1 text-zinc-400 bg-zinc-900/50 px-3 py-1.5 rounded-lg border border-white/5 flex-wrap">
                   <button type="button" onClick={() => handleInsertMarkdown("# ")} className="hover:text-white transition-colors px-1 font-bold text-sm" title="Heading 1">H1</button>
@@ -282,9 +285,10 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
           <div className="bg-zinc-900/50 border border-white/5 rounded-2xl p-6 space-y-6">
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Title</label>
+              <label htmlFor="post-title" className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Title</label>
               <input
                 type="text"
+                id="post-title"
                 name="title"
                 value={post.title ?? ""}
                 onChange={handleChange}
@@ -294,9 +298,10 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Slug</label>
+              <label htmlFor="post-slug" className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Slug</label>
               <input
                 type="text"
+                id="post-slug"
                 name="slug"
                 value={post.slug ?? ""}
                 onChange={handleChange}
@@ -312,8 +317,9 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Category</label>
+              <label htmlFor="post-category" className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Category</label>
               <select
+                id="post-category"
                 name="category"
                 value={post.category ?? "Engineering"}
                 onChange={handleChange}
@@ -327,8 +333,9 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Excerpt</label>
+              <label htmlFor="post-excerpt" className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1">Excerpt</label>
               <textarea
+                id="post-excerpt"
                 name="excerpt"
                 value={post.excerpt ?? ""}
                 onChange={handleChange}
@@ -339,12 +346,13 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
 
             {/* SEO Keywords — admin-only, written to DB and used in <meta keywords> */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1 flex items-center gap-2">
+              <label htmlFor="post-keywords" className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1 flex items-center gap-2">
                 <Tag size={12} />
                 SEO Keywords
               </label>
               <input
                 type="text"
+                id="post-keywords"
                 name="keywords"
                 value={post.keywords ?? ""}
                 onChange={handleChange}
@@ -357,9 +365,9 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
             </div>
 
             <div className="space-y-4">
-              <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1 flex items-center gap-2">
+              <span id="cover-image-label" className="text-xs font-bold text-zinc-500 uppercase tracking-widest pl-1 flex items-center gap-2">
                 <ImageIcon size={12} /> Cover Image
-              </label>
+              </span>
 
               {/* Drag & Drop Zone */}
               <div
@@ -373,7 +381,13 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
                   ${isDragging ? 'border-purple-500 bg-purple-500/10' : 'border-white/10 bg-white/5 hover:border-white/20'}
                   ${isUploading ? 'opacity-50 cursor-wait' : ''}
                 `}
-                onClick={() => document.getElementById('image-upload')?.click()}
+                onClick={openCoverImagePicker}
+                onKeyDown={activateOnEnterOrSpace(openCoverImagePicker)}
+                role="button"
+                tabIndex={0}
+                aria-labelledby="cover-image-label"
+                aria-describedby="cover-image-hint"
+                aria-busy={isUploading}
               >
                 {post.image ? (
                   <div className="absolute inset-0">
@@ -385,7 +399,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
                       onError={(e) => (e.currentTarget.src = "/assets/landing_page.png")}
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <p className="text-white text-xs font-bold bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-sm">
+                      <p id="cover-image-hint" className="text-white text-xs font-bold bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-sm">
                         Change Image
                       </p>
                     </div>
@@ -396,7 +410,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
                       <ImageIcon size={20} />
                     </div>
                     <div className="text-center px-4">
-                      <p className="text-xs font-bold text-zinc-300">Click or Drag Image</p>
+                      <p id="cover-image-hint" className="text-xs font-bold text-zinc-300">Click, press Enter, or drag an image</p>
                       <p className="text-[10px] text-zinc-500 mt-1">Recommended 1200×630px</p>
                     </div>
                   </>

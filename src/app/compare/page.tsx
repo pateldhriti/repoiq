@@ -8,26 +8,26 @@ import { buildBreadcrumbStructuredData, buildItemListStructuredData } from "@/li
 export const metadata: Metadata = createSeoMetadata({
   title: "Compare Repository Analysis and Security Workflows",
   description:
-    "Compare RepoMind workflows for repository analysis, AI code review, and security scanning across context depth and actionability.",
+    "Compare RepoIQ workflows for repository analysis, AI code review, and security scanning across context depth and actionability.",
   canonical: "/compare",
   ogImage: buildOgImageUrl("marketing", { variant: "compare" }),
-  ogTitle: "Compare RepoMind Workflows and Alternatives",
+  ogTitle: "Compare RepoIQ Workflows and Alternatives",
   ogDescription: "See how context-aware analysis differs from snippet-first and rule-only workflows.",
 });
 
 const comparisonPages = [
   {
-    title: "Static Analysis vs RepoMind",
+    title: "Static Analysis vs RepoIQ",
     href: "/static-analysis-vs-repomind",
     summary: "Compare rule-based static analysis and context-aware repository workflows.",
   },
   {
-    title: "RepoMind vs SonarQube",
+    title: "RepoIQ vs SonarQube",
     href: "/repomind-vs-sonarqube",
-    summary: "Understand where SonarQube and RepoMind can complement each other.",
+    summary: "Understand where SonarQube and RepoIQ can complement each other.",
   },
   {
-    title: "RepoMind vs Snyk",
+    title: "RepoIQ vs Snyk",
     href: "/repomind-vs-snyk",
     summary: "Compare security context, triage quality, and actionability.",
   },
@@ -39,7 +39,7 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 ]);
 
 const itemListSchema = buildItemListStructuredData({
-  name: "RepoMind Comparison Guides",
+  name: "RepoIQ Comparison Guides",
   items: comparisonPages.map((item) => ({ name: item.title, path: item.href })),
 });
 

@@ -44,6 +44,15 @@ vi.mock("@/lib/actor-id", () => ({
     isValidAnonymousCookieId: vi.fn().mockReturnValue(false),
 }));
 
+const { checkRateLimitMock } = vi.hoisted(() => ({
+    checkRateLimitMock: vi.fn().mockResolvedValue({ allowed: true, limit: 20, remaining: 19, resetSeconds: 60 }),
+}));
+
+vi.mock("@/lib/rate-limit", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("@/lib/rate-limit")>()),
+    checkRateLimit: checkRateLimitMock,
+}));
+
 import { POST } from "@/app/api/chat/profile/route";
 
 describe("POST /api/chat/profile", () => {

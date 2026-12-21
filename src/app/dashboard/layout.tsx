@@ -65,7 +65,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             <div className="w-8 h-8 flex items-center justify-center group-hover:scale-110 transition-transform">
                                 <Image src="/no-bg-repomind.png" alt="Logo" width={32} height={32} className="object-contain" />
                             </div>
-                            <span className="font-bold text-xl tracking-tight">RepoMind</span>
+                            <span className="font-bold text-xl tracking-tight">RepoIQ</span>
                         </Link>
                     )}
                     <button
@@ -121,7 +121,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     <div className="w-8 h-8 flex items-center justify-center">
                         <Image src="/no-bg-repomind.png" alt="Logo" width={32} height={32} className="object-contain" />
                     </div>
-                    <span className="font-bold text-lg">RepoMind</span>
+                    <span className="font-bold text-lg">RepoIQ</span>
                 </Link>
                 <button
                     onClick={() => setIsMobileOpen(true)}
@@ -150,7 +150,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                             className="fixed inset-y-0 left-0 w-72 bg-zinc-950 border-r border-white/5 z-[70] p-6 flex flex-col md:hidden"
                         >
                             <div className="flex items-center justify-between mb-8">
-                                <span className="font-bold text-xl">RepoMind</span>
+                                <span className="font-bold text-xl">RepoIQ</span>
                                 <button onClick={() => setIsMobileOpen(false)} className="p-2 text-zinc-500">
                                     <ChevronLeft className="w-6 h-6" />
                                 </button>

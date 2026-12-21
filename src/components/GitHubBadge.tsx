@@ -24,7 +24,7 @@ export function GitHubBadge() {
     useEffect(() => {
         const getStars = async () => {
             try {
-                const data = await fetchRepoDetails("403errors", "repomind");
+                const data = await fetchRepoDetails("pateldhriti", "repoiq");
                 if (isRepoWithStars(data)) {
                     setStars(data.stargazers_count);
                 }
@@ -37,7 +37,7 @@ export function GitHubBadge() {
 
     return (
         <a
-            href="https://github.com/403errors/repomind"
+            href="https://github.com/pateldhriti/repoiq"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:scale-105 transition-transform cursor-pointer block"

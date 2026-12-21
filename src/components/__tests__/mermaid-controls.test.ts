@@ -22,7 +22,8 @@ describe("Mermaid raw/preview controls", () => {
 
     it("prevents control clicks from opening fullscreen preview unintentionally", () => {
         expect(mermaidComponentSource).toContain("e.stopPropagation()");
-        expect(mermaidComponentSource).toContain("if (!isGenerating && svg && !isRawView)");
+        expect(mermaidComponentSource).toContain("const canZoom = !isGenerating && Boolean(svg) && !isRawView;");
+        expect(mermaidComponentSource).toContain("onKeyDown={activateOnEnterOrSpace(openZoomModal)}");
     });
 
     it("sends syntaxError and diagramType when requesting AI syntax fixes", () => {

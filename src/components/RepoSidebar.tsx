@@ -5,6 +5,7 @@ import { FileIcon, FolderIcon } from "./FileIcon";
 import { GitBranch, ChevronRight, ChevronDown, X, AlertCircle, Star, GitFork, CircleDot, Calendar } from "lucide-react";
 import { FileNode, GitHubRepo } from "@/lib/github";
 import { cn } from "@/lib/utils";
+import { activateOnEnterOrSpace, useEscapeKey } from "@/lib/a11y";
 
 interface RepoSidebarProps {
     fileTree: FileNode[];
@@ -109,6 +110,11 @@ function FileTreeNode({
                     isExpanded && isFolder && "text-white"
                 )}
                 onClick={handleClick}
+                onKeyDown={activateOnEnterOrSpace(handleClick)}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isFolder ? isExpanded : undefined}
+                aria-label={isFolder ? `Folder ${node.name}` : `Open file ${node.name}`}
             >
                 {isFolder && (
                     <span className="text-zinc-600">
@@ -144,6 +150,8 @@ function FileTreeNode({
 }
 
 export function RepoSidebar({ fileTree, repoName, isOpen, onClose, onFileDoubleClick, hiddenFiles = [], repoData }: RepoSidebarProps) {
+    // Let keyboard users close the mobile sidebar overlay.
+    useEscapeKey(isOpen, onClose);
     const tree = buildTree(fileTree);
     const [showHiddenFiles, setShowHiddenFiles] = useState(false);
     const [expandedPaths, setExpandedPaths] = useState<Set<string>>(new Set());
@@ -203,6 +211,7 @@ export function RepoSidebar({ fileTree, repoName, isOpen, onClose, onFileDoubleC
             {isOpen && (
                 <div
                     className="md:hidden fixed inset-0 bg-black/50 z-40"
+                    aria-hidden="true"
                     onClick={onClose}
                 />
             )}

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
+### Added
+- **Rate limiting**: repo/profile chat (20/min anonymous per IP, 60/min signed in) and `/api/fix-mermaid` (20/min) return `429` with `Retry-After`; KV-backed and fails open.
+- **Accessibility**: Escape closes modals and the mobile sidebar; dialogs are announced to screen readers; file tree, diagram zoom and blog image picker work with the keyboard; chat conversations are focusable labelled regions; form fields have associated labels. The full `jsx-a11y` recommended rules now run in CI.
+- **Profile chat tests**: validation, access rules, run persistence and anonymous-cookie behavior.
+
+### Changed
+- **RepoIQ branding**: user-facing text, metadata, OG cards, prompts, emails and badges now say RepoIQ; the About page notes that RepoIQ is built on RepoMind by Sameer Verma. Testimonials, third-party video titles and blog articles keep their original wording.
+
 ### Security
 - **Chat API limits**: `/api/chat/repo` and `/api/chat/profile` cap query length (32k chars), history (last 10 messages, 16k chars each) and file paths (100k), reject malformed JSON with `400`, oversized input with `413`, and require `repoDetails.owner/repo`.
 - **Mermaid fixer limits**: `/api/fix-mermaid` caps diagram size (20k chars) and auxiliary fields before calling the model.

@@ -882,7 +882,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 removeMessageById(modelMsgId);
             } else if (isPayloadTooLarge) {
                 toast.error("Request too large", {
-                    description: "This repository is large. Ask about a specific folder or feature and try again.",
+                    description: (error instanceof Error && error.message) || "This repository is large. Ask about a specific folder or feature and try again.",
                     duration: 5000,
                 });
             } else if (isRateLimitError(error)) {
@@ -1114,9 +1114,18 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
 
 
 
+            {/* The selection handlers only read highlighted text; they don't make the region a control. */}
+            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
             <div
                 ref={chatScrollRef}
                 onMouseUp={handleSelection}
+                // Keyboard text selection (Shift+arrows) should offer the same actions as mouse selection.
+                onKeyUp={handleSelection}
+                // Scrollable regions must be focusable so keyboard users can scroll the conversation.
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                tabIndex={0}
+                role="region"
+                aria-label="Conversation"
                 className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-6 relative isolate z-0 selection:bg-blue-500/50 selection:text-white [&_*::selection]:bg-blue-500/50 [&_*::selection]:text-white"
             >
                 {connectionLost && (

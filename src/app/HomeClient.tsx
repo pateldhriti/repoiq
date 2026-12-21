@@ -194,7 +194,7 @@ export default function HomeClient({
                         <div>
                             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-5">Use Cases That Drive Decisions</h2>
                             <p className="text-zinc-400 text-lg mb-8">
-                                RepoMind helps teams reduce uncertainty before adoption, release, and remediation decisions.
+                                RepoIQ helps teams reduce uncertainty before adoption, release, and remediation decisions.
                             </p>
                             <div className="space-y-4">
                                 <article className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-5 group hover:border-zinc-700 transition-colors">
@@ -227,7 +227,7 @@ export default function HomeClient({
             <section className="relative z-10 w-full bg-black py-24 px-6 border-t border-white/5">
                 <div className="max-w-7xl mx-auto">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">How RepoMind Works</h2>
+                        <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">How RepoIQ Works</h2>
                         <p className="text-zinc-400 text-lg max-w-3xl mx-auto">
                             Intent-first workflows for repository analysis, architecture clarity, code review, and security prioritization.
                         </p>
@@ -316,7 +316,7 @@ export default function HomeClient({
                                 Explore Trending <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Repositories</span>
                             </h2>
                             <p className="text-zinc-400 text-lg max-w-2xl mx-auto mb-8">
-                                Explore the projects getting the most heat on GitHub. Instantly analyze any of them with RepoMind.
+                                Explore the projects getting the most heat on GitHub. Instantly analyze any of them with RepoIQ.
                             </p>
 
                             <div className="flex justify-center p-1 bg-zinc-900 border border-white/5 rounded-xl w-fit mx-auto">
@@ -386,7 +386,7 @@ export default function HomeClient({
                                         </div>
                                         <Link 
                                             href={`/chat?q=${repo.owner}/${repo.repo}`}
-                                            aria-label={`Analyze ${repo.owner}/${repo.repo} with RepoMind`}
+                                            aria-label={`Analyze ${repo.owner}/${repo.repo} with RepoIQ`}
                                             className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors"
                                         >
                                             <MessageSquare size={12} />

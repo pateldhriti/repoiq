@@ -99,20 +99,23 @@ export function SearchModal({ repoContext, onSendMessage }: SearchModalProps) {
                                 <div className="p-6">
                                     <form onSubmit={handleSearch} className="space-y-5">
                                         <div>
-                                            <label className="block text-sm font-medium text-zinc-300 mb-2">Search Query</label>
+                                            <label htmlFor="code-search-query" className="block text-sm font-medium text-zinc-300 mb-2">Search Query</label>
                                             <input
+                                                id="code-search-query"
                                                 type="text"
                                                 value={searchQuery}
                                                 onChange={(e) => setSearchQuery(e.target.value)}
                                                 className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-purple-500/50 outline-none transition-shadow"
                                                 placeholder="Function name, exact string, pattern..."
                                                 disabled={loading}
+                                                // Focusing the query field when the dialog opens follows the WAI-ARIA dialog pattern.
+                                                // eslint-disable-next-line jsx-a11y/no-autofocus
                                                 autoFocus
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-sm font-medium text-zinc-300 mb-2">Search Type</label>
-                                            <div className="flex gap-2">
+                                            <span id="code-search-type-label" className="block text-sm font-medium text-zinc-300 mb-2">Search Type</span>
+                                            <div className="flex gap-2" role="group" aria-labelledby="code-search-type-label">
                                                 <Tooltip text="Standard string search" className="flex-1 w-full">
                                                     <button
                                                         type="button"

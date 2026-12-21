@@ -51,7 +51,7 @@ describe("validateMermaidSyntax", () => {
     });
 
     it("validates a mindmap", () => {
-        const result = validateMermaidSyntax("mindmap\n  root((RepoMind))");
+        const result = validateMermaidSyntax("mindmap\n  root((RepoIQ))");
         expect(result.valid).toBe(true);
     });
 
@@ -83,13 +83,13 @@ describe("sanitizeMermaidCode", () => {
 
     it("preserves mindmap indentation", () => {
         const result = sanitizeMermaidCode(`mindmap
-  RepoMind
+  RepoIQ
     API
     UI
 `);
 
         expect(result).toContain("mindmap");
-        expect(result).toContain("\n  RepoMind");
+        expect(result).toContain("\n  RepoIQ");
         expect(result).toContain("\n    API");
     });
 
@@ -157,7 +157,7 @@ describe("extractDiagramType", () => {
     });
 
     it("extracts 'mindmap'", () => {
-        expect(extractDiagramType("mindmap\n  root((RepoMind))")).toBe("mindmap");
+        expect(extractDiagramType("mindmap\n  root((RepoIQ))")).toBe("mindmap");
     });
 
     it("extracts 'xychart' from xychart-beta alias", () => {
@@ -368,13 +368,13 @@ describe("generateMermaidFromJSON", () => {
             diagramType: "mindmap",
             payload: {
                 root: {
-                    label: "RepoMind",
+                    label: "RepoIQ",
                     children: [{ label: "API" }, { label: "UI" }],
                 },
             },
         });
         expect(result).toContain("mindmap");
-        expect(result).toContain("RepoMind");
+        expect(result).toContain("RepoIQ");
         expect(result).toContain("API");
         expect(result).not.toContain("root((");
     });

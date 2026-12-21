@@ -3,7 +3,7 @@ import { buildChatMarkdown, convertChartsToImages } from "@/lib/chat-export";
 
 describe("buildChatMarkdown", () => {
     const baseOptions = {
-        title: "RepoMind Chat",
+        title: "RepoIQ Chat",
         contextLabel: "owner/repo",
         messages: [],
         exportedAt: new Date("2024-01-15T12:00:00Z"),
@@ -11,7 +11,7 @@ describe("buildChatMarkdown", () => {
 
     it("includes the title as an H1", () => {
         const result = buildChatMarkdown(baseOptions);
-        expect(result).toContain("# RepoMind Chat");
+        expect(result).toContain("# RepoIQ Chat");
     });
 
     it("includes context label in metadata", () => {

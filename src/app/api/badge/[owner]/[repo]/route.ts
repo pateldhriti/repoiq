@@ -9,7 +9,7 @@ export async function GET(
 
     // Skip storage lookups for values that cannot be GitHub owner/repo names.
     if (!GITHUB_OWNER_PATTERN.test(owner) || !GITHUB_REPO_PATTERN.test(repo)) {
-        return new NextResponse(generateBadgeSvg("RepoMind", "invalid repo", "#9f9f9f"), {
+        return new NextResponse(generateBadgeSvg("RepoIQ", "invalid repo", "#9f9f9f"), {
             status: 400,
             headers: {
                 "Content-Type": "image/svg+xml",
@@ -43,7 +43,7 @@ export async function GET(
             }
         }
 
-        const label = "RepoMind";
+        const label = "RepoIQ";
         const svg = generateBadgeSvg(label, statusText, statusColor);
 
         return new NextResponse(svg, {
@@ -54,7 +54,7 @@ export async function GET(
         });
     } catch (error) {
         console.error("Badge generation error:", error);
-        const svg = generateBadgeSvg("RepoMind", "error", "#9f9f9f");
+        const svg = generateBadgeSvg("RepoIQ", "error", "#9f9f9f");
         return new NextResponse(svg, {
             headers: {
                 "Content-Type": "image/svg+xml",

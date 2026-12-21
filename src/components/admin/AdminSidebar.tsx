@@ -46,7 +46,7 @@ export default function AdminSidebar() {
                 className="object-contain" 
               />
             </div>
-            <span className="font-bold text-xl tracking-tight">RepoMind</span>
+            <span className="font-bold text-xl tracking-tight">RepoIQ</span>
           </Link>
         )}
         <button

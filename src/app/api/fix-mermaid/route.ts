@@ -7,9 +7,21 @@ import {
     readJsonObject,
     requestErrorResponse,
 } from '@/lib/request-limits';
+import {
+    RATE_LIMITS,
+    checkRateLimit,
+    getRateLimitIdentifier,
+    rateLimitExceededResponse,
+} from '@/lib/rate-limit';
 
 export async function POST(req: NextRequest) {
     try {
+        // Public endpoint with a model call per request: limit bursts per IP.
+        const rateLimit = await checkRateLimit(RATE_LIMITS.fixMermaid, getRateLimitIdentifier(req.headers));
+        if (!rateLimit.allowed) {
+            return rateLimitExceededResponse(rateLimit);
+        }
+
         const payload = await readJsonObject(req);
         const code = typeof payload.code === "string" ? payload.code : "";
 

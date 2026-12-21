@@ -19,6 +19,7 @@ import { APP_FONT_STACK } from "@/lib/design-tokens";
 import { ensureMermaidMinimumDetail } from "@/lib/diagram-utils";
 import { resolveRouteBeadCount, shouldAnimateDedicatedPreview, shouldEnableLoopingBeads } from "@/lib/mermaid-animation";
 import { pickContrastingTextColor } from "@/lib/color-contrast";
+import { activateOnEnterOrSpace } from "@/lib/a11y";
 
 // Initialize mermaid once
 initMermaid();
@@ -1310,15 +1311,23 @@ export const Mermaid = ({ chart, isStreaming = false, rawCode }: MermaidProps) =
         }
     };
 
+    const canZoom = !isGenerating && Boolean(svg) && !isRawView;
+    const openZoomModal = () => {
+        if (canZoom) {
+            setIsModalOpen(true);
+        }
+    };
+
     return (
         <>
             <div
                 className={`my-4 group relative isolate ${isGenerating || isRawView ? "cursor-default" : "cursor-zoom-in"}`}
-                onClick={() => {
-                    if (!isGenerating && svg && !isRawView) {
-                        setIsModalOpen(true);
-                    }
-                }}
+                onClick={openZoomModal}
+                // Keyboard users can open the full-screen view too, but only when it is available.
+                onKeyDown={activateOnEnterOrSpace(openZoomModal)}
+                role={canZoom ? "button" : undefined}
+                tabIndex={canZoom ? 0 : undefined}
+                aria-label={canZoom ? "Open diagram in full screen" : undefined}
             >
                 {isRawView ? (
                     <div

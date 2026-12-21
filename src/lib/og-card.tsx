@@ -24,8 +24,8 @@ const DEFAULT_FOOTER = "Agentic CAG for GitHub repositories and developer profil
 
 const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | "accent" | "footer"> & { asset: string; accent: string }> = {
     home: {
-        eyebrow: "RepoMind",
-        title: "AI-Powered Code Intelligence | RepoMind",
+        eyebrow: "RepoIQ",
+        title: "AI-Powered Code Intelligence | RepoIQ",
         description: "Understand complex codebases instantly with Agentic CAG. Chat with any GitHub repository, generate architecture flowcharts, and run deep security scans.",
         asset: "/assets/landing_page.png",
         accent: "#8b5cf6",
@@ -37,8 +37,8 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     blog: {
         eyebrow: "Engineering",
-        title: "RepoMind Engineering Notes",
-        description: "Deep dives into Agentic CAG, AI-driven code analysis, and high-context security research from the RepoMind team.",
+        title: "RepoIQ Engineering Notes",
+        description: "Deep dives into Agentic CAG, AI-driven code analysis, and high-context security research from the RepoIQ team.",
         asset: "/media/blog_og_preview.png",
         accent: "#22c55e",
         chips: ["Engineering", "Security", "AI"],
@@ -49,8 +49,8 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     solutions: {
         eyebrow: "Solutions",
-        title: "Scalable Repository Intelligence | RepoMind",
-        description: "Pick the right RepoMind workflow for your team: deep repository analysis, context-aware code reviews, or automated security scans.",
+        title: "Scalable Repository Intelligence | RepoIQ",
+        description: "Pick the right RepoIQ workflow for your team: deep repository analysis, context-aware code reviews, or automated security scans.",
         asset: "/assets/dashboard_overview.png",
         accent: "#38bdf8",
         chips: ["Analysis", "Review", "Security"],
@@ -61,7 +61,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     compare: {
         eyebrow: "Compare",
-        title: "The Next Gen of Code Analysis | RepoMind",
+        title: "The Next Gen of Code Analysis | RepoIQ",
         description: "See why our Agentic CAG architecture outperforms traditional RAG for large-scale source code understanding and navigation.",
         asset: "/assets/architecture_example.png",
         accent: "#a855f7",
@@ -73,7 +73,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     explore: {
         eyebrow: "Explore",
-        title: "Discover Repositories | RepoMind",
+        title: "Discover Repositories | RepoIQ",
         description: "Explore curated topic clusters and thousands of GitHub repositories with deep, AI-powered architectural insights.",
         asset: "/assets/architecture_example.png",
         accent: "#14b8a6",
@@ -85,7 +85,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     trending: {
         eyebrow: "Trending",
-        title: "Trending Repositories | RepoMind",
+        title: "Trending Repositories | RepoIQ",
         description: "Analyze the hottest GitHub repositories in real-time. Understand the code behind the trends with instant repository chat.",
         asset: "/assets/dashboard_starred_repos.png",
         accent: "#60a5fa",
@@ -121,7 +121,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     "security-scanner": {
         eyebrow: "Security",
-        title: "Deep Security Repository Scanning | RepoMind",
+        title: "Deep Security Repository Scanning | RepoIQ",
         description: "Find and fix vulnerabilities with Agentic CAG analysis. Actionable findings, severity context, and repo-wide risk assessments.",
         asset: "/assets/security_report.png",
         accent: "#ef4444",
@@ -133,7 +133,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     about: {
         eyebrow: "Mission",
-        title: "The Mission Behind RepoMind",
+        title: "The Mission Behind RepoIQ",
         description: "We help developers navigate unfamiliar codebases faster with context-intelligent AI that truly understands entire repositories.",
         asset: "/assets/landing_page.png",
         accent: "#14b8a6",
@@ -145,8 +145,8 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     faq: {
         eyebrow: "Help Center",
-        title: "Frequently Asked Questions | RepoMind",
-        description: "Detailed answers about RepoMind for GitHub repository chat, AI code intelligence, and automated security scans.",
+        title: "Frequently Asked Questions | RepoIQ",
+        description: "Detailed answers about RepoIQ for GitHub repository chat, AI code intelligence, and automated security scans.",
         asset: "/assets/repomind_capabilities.png",
         accent: "#38bdf8",
         chips: ["Documentation", "Usage", "Limits"],
@@ -157,7 +157,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     privacy: {
         eyebrow: "Privacy",
-        title: "How RepoMind handles data",
+        title: "How RepoIQ handles data",
         description: "Privacy guidance for account data, usage analytics, and scan-related information.",
         asset: "/assets/security_report.png",
         accent: "#0ea5e9",
@@ -169,8 +169,8 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     },
     terms: {
         eyebrow: "Terms",
-        title: "RepoMind usage terms",
-        description: "Guidelines for using RepoMind responsibly across public and authorized workflows.",
+        title: "RepoIQ usage terms",
+        description: "Guidelines for using RepoIQ responsibly across public and authorized workflows.",
         asset: "/assets/architecture_example.png",
         accent: "#f59e0b",
         chips: ["Usage", "Policy", "Compliance"],
@@ -182,7 +182,7 @@ const MARKETING_PRESETS: Record<string, Omit<OgCardSpec, "asset" | "assetAlt" | 
     "coming-soon": {
         eyebrow: "Roadmap",
         title: "Something new is coming",
-        description: "Preview the next RepoMind feature or page that is on the roadmap.",
+        description: "Preview the next RepoIQ feature or page that is on the roadmap.",
         asset: "/assets/dashboard_recent_scans.png",
         accent: "#a855f7",
         chips: ["In progress", "Fresh build", "Watch this space"],
@@ -261,7 +261,7 @@ function marketingSpec(page: string | null, baseUrl: string, overrides: Partial<
 function repoSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
     const owner = normalizeMetaText(params.get("owner")) || "developer";
     const repo = normalizeMetaText(params.get("repo")) || "repository";
-    const description = truncateMetaText(params.get("description") || "Analyze architecture, code quality, and security with RepoMind.", 170);
+    const description = truncateMetaText(params.get("description") || "Analyze architecture, code quality, and security with RepoIQ.", 170);
     const stars = safeInt(params.get("stars"));
     const forks = safeInt(params.get("forks"));
     const language = normalizeMetaText(params.get("language"));
@@ -346,7 +346,7 @@ function reportSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
     const accent = normalizeAccent(params.get("accent"), critical > 0 ? "#ef4444" : "#22c55e");
 
     return {
-        eyebrow: "RepoMind Security Report",
+        eyebrow: "RepoIQ Security Report",
         title: truncateMetaText(`${owner}/${repo}`, 90),
         description: buildReportSummaryDescription({
             critical,
@@ -363,7 +363,7 @@ function reportSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
         chips: [
             health !== null ? `Health ${health}/100` : "Security scan",
             grade ? `Grade ${grade}` : `${critical + high + medium + low} findings`,
-            depth || "RepoMind report",
+            depth || "RepoIQ report",
         ],
         stats: [
             { label: "Critical", value: critical.toLocaleString() },
@@ -378,8 +378,8 @@ function reportSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
 }
 
 function blogSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
-    const title = normalizeMetaText(params.get("title")) || "RepoMind Insights";
-    const description = truncateMetaText(params.get("description") || "Engineering notes, security writeups, and product thinking from RepoMind.", 170);
+    const title = normalizeMetaText(params.get("title")) || "RepoIQ Insights";
+    const description = truncateMetaText(params.get("description") || "Engineering notes, security writeups, and product thinking from RepoIQ.", 170);
     const category = normalizeMetaText(params.get("category")) || "Insights";
     const author = normalizeMetaText(params.get("author"));
     const readTime = normalizeMetaText(params.get("readTime"));
@@ -394,7 +394,7 @@ function blogSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
         accent,
         chips: [
             category,
-            author || "RepoMind",
+            author || "RepoIQ",
             readTime || "Fresh insight",
         ],
         stats: [
@@ -476,7 +476,7 @@ export function OgCard({ spec }: { spec: OgCardSpec }) {
     ).toString();
 
     const titleLength = spec.title.length;
-    const isBrandOnly = spec.title === "RepoMind";
+    const isBrandOnly = spec.title === "RepoIQ";
     const accentColor = spec.accent || "#3182ce"; // Default blue
     
     const isSplit = spec.layout === "split";

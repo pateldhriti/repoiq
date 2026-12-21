@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = createSeoMetadata({
   title: "Explore GitHub Analysis and Security Workflows",
   description:
-    "Explore live RepoMind pages for GitHub code analysis, AI code review, repository risk analysis, and security workflow comparisons.",
+    "Explore live RepoIQ pages for GitHub code analysis, AI code review, repository risk analysis, and security workflow comparisons.",
   canonical: "/explore",
   keywords: [
     "explore repository analysis workflows",
@@ -22,7 +22,7 @@ export const metadata: Metadata = createSeoMetadata({
     "software architecture analysis guides",
   ],
   ogImage: buildOgImageUrl("marketing", { variant: "explore" }),
-  ogTitle: "Explore RepoMind Workflow Pages",
+  ogTitle: "Explore RepoIQ Workflow Pages",
   ogDescription:
     "Browse live, indexable pages for repository analysis, code review, and security-first engineering decisions.",
 });
@@ -84,19 +84,19 @@ export const livePages: TopicEntry[] = [
     category: "Security",
   },
   {
-    title: "Static Analysis vs RepoMind",
+    title: "Static Analysis vs RepoIQ",
     slug: "/static-analysis-vs-repomind",
     summary: "Compare rule-based static analysis and context-aware repository workflows.",
     category: "Comparison",
   },
   {
-    title: "RepoMind vs SonarQube",
+    title: "RepoIQ vs SonarQube",
     slug: "/repomind-vs-sonarqube",
-    summary: "Understand where SonarQube and RepoMind are complementary.",
+    summary: "Understand where SonarQube and RepoIQ are complementary.",
     category: "Comparison",
   },
   {
-    title: "RepoMind vs Snyk",
+    title: "RepoIQ vs Snyk",
     slug: "/repomind-vs-snyk",
     summary: "Compare security context, triage speed, and workflow fit.",
     category: "Comparison",
@@ -113,7 +113,7 @@ const faqItems = [
   {
     question: "What is the purpose of the Explore page?",
     answer:
-      "Explore is the navigation hub for RepoMind analysis, security, and comparison guides so teams can find the right workflow quickly.",
+      "Explore is the navigation hub for RepoIQ analysis, security, and comparison guides so teams can find the right workflow quickly.",
   },
   {
     question: "Are all listed pages indexable and live?",
@@ -121,7 +121,7 @@ const faqItems = [
       "Yes. The pages listed in this hub are designed as live, indexable resources for repository analysis and security decision support.",
   },
   {
-    question: "Where should I start if I am new to RepoMind?",
+    question: "Where should I start if I am new to RepoIQ?",
     answer:
       "Start with GitHub Repository Analysis for architecture understanding, then move to AI Code Review or Security Scanner based on your immediate goal.",
   },
@@ -148,7 +148,7 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 ]);
 
 const itemListSchema = buildItemListStructuredData({
-  name: "RepoMind Live Workflow Pages",
+  name: "RepoIQ Live Workflow Pages",
   items: livePages.map((entry) => ({ name: entry.title, path: entry.slug })),
 });
 
@@ -226,7 +226,7 @@ export default function ExplorePage() {
         <header className="mb-10">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Explore Live SEO Workflows</h1>
           <p className="text-zinc-300 text-lg mb-4 max-w-5xl leading-relaxed">
-            Explore is your fastest route to the full RepoMind content hub for repository analysis,
+            Explore is your fastest route to the full RepoIQ content hub for repository analysis,
             AI code review, security scanning, and decision-focused workflow comparisons.
           </p>
           <p className="text-zinc-400 max-w-5xl leading-relaxed">

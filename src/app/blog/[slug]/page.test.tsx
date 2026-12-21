@@ -37,12 +37,12 @@ describe("blog post metadata", () => {
     it("builds article metadata for published posts", async () => {
         const post = {
             slug: "deep-dive",
-            title: "Deep Dive into RepoMind",
+            title: "Deep Dive into RepoIQ",
             excerpt: "How we build high-context repository analysis for the web.",
             keywords: "security, analysis",
             category: "Engineering",
             image: "https://cdn.example.com/blog/deep-dive.png",
-            author: "RepoMind",
+            author: "RepoIQ",
             createdAt: new Date("2026-03-10T00:00:00.000Z"),
             updatedAt: new Date("2026-03-12T00:00:00.000Z"),
             publishedAt: new Date("2026-03-11T00:00:00.000Z"),

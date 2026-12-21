@@ -17,9 +17,9 @@ const CHAT_ROBOTS: NonNullable<Metadata["robots"]> = {
 
 const staticMetadata = createSeoMetadata({
     title: "Chat",
-    description: "Paste a GitHub repository or developer profile to analyze it with RepoMind.",
+    description: "Paste a GitHub repository or developer profile to analyze it with RepoIQ.",
     canonical: "/chat",
-    ogTitle: "RepoMind chat",
+    ogTitle: "RepoIQ chat",
     ogDescription: "Chat with GitHub repositories and developer profiles using Agentic CAG.",
 });
 staticMetadata.robots = CHAT_ROBOTS;

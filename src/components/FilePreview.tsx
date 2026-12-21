@@ -274,8 +274,10 @@ export function FilePreview({ isOpen, filePath, repoOwner, repoName, onClose }: 
 
                                 {fileType === 'video' && fileInfo?.download_url && (
                                     <div className="flex items-center justify-center h-full min-h-[300px]">
-                                        <video 
-                                            controls 
+                                        {/* Previews arbitrary files from GitHub repositories, which ship no caption tracks. */}
+                                        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                                        <video
+                                            controls
                                             className="max-w-full max-h-[70vh] rounded-lg shadow-2xl"
                                             poster=""
                                         >
@@ -290,6 +292,7 @@ export function FilePreview({ isOpen, filePath, repoOwner, repoName, onClose }: 
                                         <div className="w-20 h-20 rounded-full bg-purple-500/20 flex items-center justify-center">
                                             <FileAudio className="w-10 h-10 text-purple-400" />
                                         </div>
+                                        {/* eslint-disable-next-line jsx-a11y/media-has-caption -- arbitrary repository audio files have no captions */}
                                         <audio controls className="w-full max-w-md">
                                             <source src={fileInfo.download_url} />
                                             Your browser does not support the audio tag.

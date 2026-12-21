@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = createSeoMetadata({
   title: "AI Code Review Tool",
   description:
-    "Use RepoMind as an AI code review tool to review implementation quality with full repository context, clearer prioritization, and faster feedback loops.",
+    "Use RepoIQ as an AI code review tool to review implementation quality with full repository context, clearer prioritization, and faster feedback loops.",
   canonical: "/ai-code-review-tool",
   keywords: [
     "ai code review tool",
@@ -32,7 +32,7 @@ const faqItems = [
   {
     question: "How is this different from reviewing a pull request diff alone?",
     answer:
-      "RepoMind incorporates repository context so review comments account for architecture and dependency impact beyond the immediate diff.",
+      "RepoIQ incorporates repository context so review comments account for architecture and dependency impact beyond the immediate diff.",
   },
   {
     question: "Can this reduce review cycle time?",
@@ -52,7 +52,7 @@ const faqItems = [
   {
     question: "Can this complement existing CI quality checks?",
     answer:
-      "Yes. CI checks enforce baseline quality, while RepoMind strengthens contextual interpretation during review.",
+      "Yes. CI checks enforce baseline quality, while RepoIQ strengthens contextual interpretation during review.",
   },
   {
     question: "What is a good success metric after rollout?",
@@ -69,7 +69,7 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 
 const faqSchema = buildFaqStructuredData(faqItems);
 const softwareSchema = buildSoftwareApplicationStructuredData({
-  name: "RepoMind AI Code Review Tool",
+  name: "RepoIQ AI Code Review Tool",
   description:
     "Context-aware AI code review workflow for faster, higher-confidence implementation review.",
   path: "/ai-code-review-tool",
@@ -102,7 +102,7 @@ export default function AICodeReviewToolPage() {
             AI Code Review Tool with Full-File Context
           </h1>
           <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-            RepoMind helps engineering teams review code with repository-level context, making it easier
+            RepoIQ helps engineering teams review code with repository-level context, making it easier
             to catch high-impact issues before merge and reduce slow, repetitive review cycles.
           </p>
           <p className="text-zinc-400 leading-relaxed">
@@ -124,7 +124,7 @@ export default function AICodeReviewToolPage() {
         <section className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 md:p-8 mb-10">
           <h2 className="text-2xl font-semibold mb-4">How this AI code review workflow works</h2>
           <p className="text-zinc-300 leading-relaxed mb-4">
-            RepoMind starts with review intent, then evaluates changes with broader repository context.
+            RepoIQ starts with review intent, then evaluates changes with broader repository context.
             This helps reviewers understand how a modification may affect behavior in adjacent modules and
             where regression risk is most likely.
           </p>
@@ -172,7 +172,7 @@ export default function AICodeReviewToolPage() {
               GitHub Repository Analysis
             </Link>
             <Link href="/static-analysis-vs-repomind" className="px-4 py-2 rounded-lg border border-zinc-700 hover:bg-zinc-900 transition-colors">
-              Static Analysis vs RepoMind
+              Static Analysis vs RepoIQ
             </Link>
             <Link href="/security-scanner" className="px-4 py-2 rounded-lg border border-zinc-700 hover:bg-zinc-900 transition-colors">
               Security Scanner

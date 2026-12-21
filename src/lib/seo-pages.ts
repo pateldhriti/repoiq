@@ -73,10 +73,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     slug: "github-code-analyzer",
     title: "GitHub Code Analyzer",
     metaDescription:
-      "Use RepoMind as a GitHub code analyzer to understand architecture, trace behavior, and prioritize repository risk before onboarding or adoption.",
+      "Use RepoIQ as a GitHub code analyzer to understand architecture, trace behavior, and prioritize repository risk before onboarding or adoption.",
     h1: "GitHub Code Analyzer for Faster Repository Decisions",
     lead:
-      "RepoMind helps engineering and security teams analyze GitHub repositories with full-file context so architecture, behavior, and risk are easier to evaluate before code enters production.",
+      "RepoIQ helps engineering and security teams analyze GitHub repositories with full-file context so architecture, behavior, and risk are easier to evaluate before code enters production.",
     primaryIntent: "github code analyzer",
     keywords: [
       "github code analyzer",
@@ -114,16 +114,16 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "How RepoMind analyzes repositories with full context",
+        title: "How RepoIQ analyzes repositories with full context",
         paragraphs: [
-          "RepoMind starts from repository structure, then prioritizes high-signal files for understanding execution paths and module boundaries. This preserves context that snippet-only retrieval workflows often lose.",
+          "RepoIQ starts from repository structure, then prioritizes high-signal files for understanding execution paths and module boundaries. This preserves context that snippet-only retrieval workflows often lose.",
           "The output is written for action: architecture summaries, behavior mapping, and risk callouts linked to likely remediation paths.",
         ],
         subsections: [
           {
             title: "Context-aware architecture mapping",
             paragraphs: [
-              "RepoMind connects entrypoints, service layers, and supporting modules so teams can reason about behavior end-to-end.",
+              "RepoIQ connects entrypoints, service layers, and supporting modules so teams can reason about behavior end-to-end.",
             ],
             bullets: [
               "Entrypoint-to-implementation traces",
@@ -175,16 +175,16 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         title: "How to get value quickly",
         paragraphs: [
-          "Start with one repository that your team currently finds difficult to reason about. Compare your current review process with a RepoMind-guided analysis pass and measure time-to-understanding and decision quality.",
+          "Start with one repository that your team currently finds difficult to reason about. Compare your current review process with a RepoIQ-guided analysis pass and measure time-to-understanding and decision quality.",
           "Most teams see immediate gains when they standardize this workflow for onboarding and pre-integration checks.",
         ],
       },
     ],
     faq: [
       {
-        question: "What does RepoMind analyze in a GitHub repository?",
+        question: "What does RepoIQ analyze in a GitHub repository?",
         answer:
-          "RepoMind analyzes repository structure, implementation paths, and dependency relationships to generate architecture and risk-focused insights.",
+          "RepoIQ analyzes repository structure, implementation paths, and dependency relationships to generate architecture and risk-focused insights.",
       },
       {
         question: "Can I use this for public open-source repositories?",
@@ -194,7 +194,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         question: "How is this different from searching code manually?",
         answer:
-          "Manual search finds files. RepoMind builds context between files so teams can reason about behavior and risk faster.",
+          "Manual search finds files. RepoIQ builds context between files so teams can reason about behavior and risk faster.",
       },
       {
         question: "Is this useful for engineering managers and tech leads?",
@@ -202,9 +202,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
           "Yes. Leadership teams use it to accelerate architecture review, migration planning, and repository selection decisions.",
       },
       {
-        question: "Does RepoMind replace static analysis tools?",
+        question: "Does RepoIQ replace static analysis tools?",
         answer:
-          "No. Static analysis and context-aware repository analysis are complementary. RepoMind helps with interpretation and prioritization.",
+          "No. Static analysis and context-aware repository analysis are complementary. RepoIQ helps with interpretation and prioritization.",
       },
       {
         question: "What should I do after the first analysis run?",
@@ -222,10 +222,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     slug: "typescript-code-analyzer",
     title: "TypeScript Code Analyzer",
     metaDescription:
-      "Analyze TypeScript repositories with RepoMind to map module relationships, understand runtime behavior, and reduce review blind spots.",
+      "Analyze TypeScript repositories with RepoIQ to map module relationships, understand runtime behavior, and reduce review blind spots.",
     h1: "TypeScript Code Analyzer for Large and Complex Codebases",
     lead:
-      "RepoMind helps teams analyze TypeScript repositories with context-aware architecture and behavior mapping, so engineers can reason about services, apps, and shared packages without slow manual reconstruction.",
+      "RepoIQ helps teams analyze TypeScript repositories with context-aware architecture and behavior mapping, so engineers can reason about services, apps, and shared packages without slow manual reconstruction.",
     primaryIntent: "typescript code analyzer",
     keywords: [
       "typescript code analyzer",
@@ -251,16 +251,16 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "How RepoMind helps TypeScript teams",
+        title: "How RepoIQ helps TypeScript teams",
         paragraphs: [
-          "RepoMind maps entrypoints, services, API layers, and shared modules to produce a clear system narrative. The result supports both architecture understanding and day-to-day review quality.",
+          "RepoIQ maps entrypoints, services, API layers, and shared modules to produce a clear system narrative. The result supports both architecture understanding and day-to-day review quality.",
           "This gives teams a repeatable way to evaluate unfamiliar TypeScript code before making release-critical decisions.",
         ],
         subsections: [
           {
             title: "Module and dependency clarity",
             paragraphs: [
-              "RepoMind reveals which files and modules carry system-critical behavior, reducing guesswork during code review and onboarding.",
+              "RepoIQ reveals which files and modules carry system-critical behavior, reducing guesswork during code review and onboarding.",
             ],
             bullets: [
               "Dependency path awareness across modules",
@@ -298,7 +298,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
           {
             label: "Solutions Hub",
             href: "/solutions",
-            description: "Choose the best RepoMind workflow for your next analysis task.",
+            description: "Choose the best RepoIQ workflow for your next analysis task.",
           },
         ],
       },
@@ -314,7 +314,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         question: "Does this work for Next.js TypeScript repositories?",
         answer:
-          "Yes. RepoMind can analyze TypeScript-based web and backend repositories, including common Next.js structures.",
+          "Yes. RepoIQ can analyze TypeScript-based web and backend repositories, including common Next.js structures.",
       },
       {
         question: "Can it help with monorepo TypeScript projects?",
@@ -334,7 +334,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         question: "How does this relate to linting and static checks?",
         answer:
-          "Linting and static checks provide broad rule coverage. RepoMind adds contextual interpretation for better decisions.",
+          "Linting and static checks provide broad rule coverage. RepoIQ adds contextual interpretation for better decisions.",
       },
       {
         question: "What is the best first step?",
@@ -352,10 +352,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     slug: "nodejs-security-scanner",
     title: "Node.js Security Scanner",
     metaDescription:
-      "Use RepoMind as a Node.js security scanner to prioritize findings with architecture context, remediation guidance, and actionable triage.",
+      "Use RepoIQ as a Node.js security scanner to prioritize findings with architecture context, remediation guidance, and actionable triage.",
     h1: "Node.js Security Scanner for Context-Aware Triage",
     lead:
-      "RepoMind helps teams scan Node.js repositories, interpret findings in context, and prioritize fixes that reduce real risk instead of chasing noisy alerts.",
+      "RepoIQ helps teams scan Node.js repositories, interpret findings in context, and prioritize fixes that reduce real risk instead of chasing noisy alerts.",
     primaryIntent: "nodejs security scanner",
     keywords: [
       "nodejs security scanner",
@@ -376,9 +376,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "How RepoMind improves Node.js security scanning",
+        title: "How RepoIQ improves Node.js security scanning",
         paragraphs: [
-          "RepoMind combines risk signals with repository architecture insight, helping security and engineering teams agree on priority and scope faster.",
+          "RepoIQ combines risk signals with repository architecture insight, helping security and engineering teams agree on priority and scope faster.",
           "This allows teams to focus on likely exploit paths and high-impact remediations first.",
         ],
         subsections: [
@@ -437,7 +437,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         question: "Does this replace dependency scanners and SAST tools?",
         answer:
-          "No. RepoMind complements existing tooling by improving interpretation and prioritization at repository level.",
+          "No. RepoIQ complements existing tooling by improving interpretation and prioritization at repository level.",
       },
       {
         question: "Can this help platform and product security teams collaborate?",
@@ -470,10 +470,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     slug: "open-source-security-scanner",
     title: "Open Source Security Scanner",
     metaDescription:
-      "Evaluate open-source repositories with RepoMind and make better adoption decisions using context-aware security and architecture analysis.",
+      "Evaluate open-source repositories with RepoIQ and make better adoption decisions using context-aware security and architecture analysis.",
     h1: "Open Source Security Scanner for Adoption Due Diligence",
     lead:
-      "RepoMind helps teams assess open-source repositories before adoption by combining architecture understanding with practical security triage and remediation context.",
+      "RepoIQ helps teams assess open-source repositories before adoption by combining architecture understanding with practical security triage and remediation context.",
     primaryIntent: "open source security scanner",
     keywords: [
       "open source security scanner",
@@ -494,9 +494,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "How RepoMind supports open-source due diligence",
+        title: "How RepoIQ supports open-source due diligence",
         paragraphs: [
-          "RepoMind evaluates repository structure, code behavior, and risk signals to produce decision-friendly output for engineering and security stakeholders.",
+          "RepoIQ evaluates repository structure, code behavior, and risk signals to produce decision-friendly output for engineering and security stakeholders.",
           "This helps teams compare alternatives and justify adoption decisions with clearer evidence.",
         ],
         subsections: [
@@ -523,7 +523,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
                 description: "Run architecture-first analysis for deeper repository understanding.",
               },
               {
-                label: "RepoMind vs Snyk",
+                label: "RepoIQ vs Snyk",
                 href: "/repomind-vs-snyk",
                 description: "Compare context-aware workflow fit for security-heavy teams.",
               },
@@ -560,7 +560,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         question: "How is this different from CVE-only checks?",
         answer:
-          "RepoMind adds architecture and implementation context so teams can better judge impact and remediation effort.",
+          "RepoIQ adds architecture and implementation context so teams can better judge impact and remediation effort.",
       },
       {
         question: "Can this help compare two open-source options?",
@@ -588,10 +588,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     slug: "repository-risk-analysis",
     title: "Repository Risk Analysis",
     metaDescription:
-      "Run repository risk analysis with RepoMind to identify architecture complexity, security exposure, and remediation priorities across codebases.",
+      "Run repository risk analysis with RepoIQ to identify architecture complexity, security exposure, and remediation priorities across codebases.",
     h1: "Repository Risk Analysis for Engineering and Security Leaders",
     lead:
-      "RepoMind helps teams perform repository risk analysis across architecture, implementation quality, and security posture so critical decisions can be made with higher confidence.",
+      "RepoIQ helps teams perform repository risk analysis across architecture, implementation quality, and security posture so critical decisions can be made with higher confidence.",
     primaryIntent: "repository risk analysis",
     keywords: [
       "repository risk analysis",
@@ -612,9 +612,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "How RepoMind structures repository risk analysis",
+        title: "How RepoIQ structures repository risk analysis",
         paragraphs: [
-          "RepoMind combines architecture mapping, behavior interpretation, and security signal triage to highlight where failures are most likely to occur.",
+          "RepoIQ combines architecture mapping, behavior interpretation, and security signal triage to highlight where failures are most likely to occur.",
           "This supports clearer prioritization for refactoring, hardening, and governance decisions.",
         ],
         subsections: [
@@ -690,7 +690,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         question: "Does risk analysis include architecture, not just vulnerabilities?",
         answer:
-          "Yes. RepoMind evaluates architecture complexity and implementation fragility alongside security-related signals.",
+          "Yes. RepoIQ evaluates architecture complexity and implementation fragility alongside security-related signals.",
       },
       {
         question: "How often should teams run this analysis?",
@@ -716,12 +716,12 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
   },
   "static-analysis-vs-repomind": {
     slug: "static-analysis-vs-repomind",
-    title: "Static Analysis vs RepoMind",
+    title: "Static Analysis vs RepoIQ",
     metaDescription:
-      "Compare static analysis and RepoMind to understand differences in context depth, triage quality, remediation clarity, and team actionability.",
-    h1: "Static Analysis vs RepoMind: Which Workflow Fits Your Team",
+      "Compare static analysis and RepoIQ to understand differences in context depth, triage quality, remediation clarity, and team actionability.",
+    h1: "Static Analysis vs RepoIQ: Which Workflow Fits Your Team",
     lead:
-      "Static analysis and RepoMind solve related but different problems. This guide compares both approaches across context depth, signal quality, and execution readiness so teams can choose the right mix.",
+      "Static analysis and RepoIQ solve related but different problems. This guide compares both approaches across context depth, signal quality, and execution readiness so teams can choose the right mix.",
     primaryIntent: "static analysis vs repomind",
     keywords: [
       "static analysis vs repomind",
@@ -735,10 +735,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     schemaTypes: ["FAQPage", "BreadcrumbList"],
     sections: [
       {
-        title: "Static analysis and RepoMind are complementary, not identical",
+        title: "Static analysis and RepoIQ are complementary, not identical",
         paragraphs: [
           "Traditional static analysis is strong for broad policy enforcement, known-pattern detection, and CI-based quality gates. It is excellent at scale when organizations need consistent baseline controls.",
-          "RepoMind focuses on high-context interpretation: how architecture and implementation behavior influence the priority and remediation path of findings.",
+          "RepoIQ focuses on high-context interpretation: how architecture and implementation behavior influence the priority and remediation path of findings.",
         ],
       },
       {
@@ -753,9 +753,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "Where RepoMind adds high-impact value",
+        title: "Where RepoIQ adds high-impact value",
         paragraphs: [
-          "RepoMind is strongest when teams need to understand unfamiliar code quickly, prioritize noisy findings, and align engineering and security on practical next steps.",
+          "RepoIQ is strongest when teams need to understand unfamiliar code quickly, prioritize noisy findings, and align engineering and security on practical next steps.",
         ],
         subsections: [
           {
@@ -787,7 +787,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         title: "Recommended adoption pattern",
         paragraphs: [
-          "Use static analysis for baseline controls and continuous rule coverage. Add RepoMind for deep-dive interpretation, prioritization, and execution planning where context matters most.",
+          "Use static analysis for baseline controls and continuous rule coverage. Add RepoIQ for deep-dive interpretation, prioritization, and execution planning where context matters most.",
           "This layered approach often delivers better remediation quality without replacing current tooling investments.",
         ],
       },
@@ -795,8 +795,8 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     comparisonTable: {
       title: "Side-by-Side Comparison",
       caption:
-        "Static analysis and RepoMind compared across context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
-      repomindLabel: "RepoMind",
+        "Static analysis and RepoIQ compared across context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
+      repomindLabel: "RepoIQ",
       alternativeLabel: "Traditional Static Analysis",
       rows: [
         {
@@ -827,15 +827,15 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       ],
       differentiators: [
         "Static analysis is excellent for automated baseline controls and CI policy enforcement.",
-        "RepoMind is strongest when teams need context-heavy interpretation and faster prioritization.",
+        "RepoIQ is strongest when teams need context-heavy interpretation and faster prioritization.",
         "Most organizations benefit from combining both workflows rather than replacing one with the other.",
       ],
     },
     faq: [
       {
-        question: "Is RepoMind a replacement for static analysis?",
+        question: "Is RepoIQ a replacement for static analysis?",
         answer:
-          "No. RepoMind complements static analysis by adding architecture and implementation context for better decisions.",
+          "No. RepoIQ complements static analysis by adding architecture and implementation context for better decisions.",
       },
       {
         question: "When should teams rely on static analysis first?",
@@ -843,14 +843,14 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
           "Use static analysis first for broad rule enforcement, policy checks, and CI quality gates.",
       },
       {
-        question: "When is RepoMind more valuable?",
+        question: "When is RepoIQ more valuable?",
         answer:
-          "RepoMind is most valuable when teams need deep context for triage, remediation planning, and onboarding to unfamiliar code.",
+          "RepoIQ is most valuable when teams need deep context for triage, remediation planning, and onboarding to unfamiliar code.",
       },
       {
         question: "Can I run both workflows together?",
         answer:
-          "Yes. A combined model is common: static analysis for broad coverage and RepoMind for interpretation and prioritization.",
+          "Yes. A combined model is common: static analysis for broad coverage and RepoIQ for interpretation and prioritization.",
       },
       {
         question: "Does this comparison apply to security use cases too?",
@@ -871,12 +871,12 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
   },
   "repomind-vs-sonarqube": {
     slug: "repomind-vs-sonarqube",
-    title: "RepoMind vs SonarQube",
+    title: "RepoIQ vs SonarQube",
     metaDescription:
-      "Compare RepoMind vs SonarQube across context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
-    h1: "RepoMind vs SonarQube: Practical Workflow Comparison",
+      "Compare RepoIQ vs SonarQube across context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
+    h1: "RepoIQ vs SonarQube: Practical Workflow Comparison",
     lead:
-      "RepoMind and SonarQube can work together. This comparison clarifies where each approach is strongest so teams can design a more effective analysis and quality strategy.",
+      "RepoIQ and SonarQube can work together. This comparison clarifies where each approach is strongest so teams can design a more effective analysis and quality strategy.",
     primaryIntent: "repomind vs sonarqube",
     keywords: [
       "repomind vs sonarqube",
@@ -897,9 +897,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "What RepoMind does well",
+        title: "What RepoIQ does well",
         paragraphs: [
-          "RepoMind focuses on contextual repository understanding and decision support. It helps teams interpret findings in architecture context and move faster from analysis to action.",
+          "RepoIQ focuses on contextual repository understanding and decision support. It helps teams interpret findings in architecture context and move faster from analysis to action.",
         ],
         bullets: [
           "High-context repository interpretation",
@@ -908,9 +908,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "How teams combine RepoMind and SonarQube",
+        title: "How teams combine RepoIQ and SonarQube",
         paragraphs: [
-          "Many teams use SonarQube for quality gates and RepoMind for deep-dive analysis where context is required to prioritize work effectively.",
+          "Many teams use SonarQube for quality gates and RepoIQ for deep-dive analysis where context is required to prioritize work effectively.",
           "This combination can improve both governance consistency and engineering execution speed.",
         ],
         subsections: [
@@ -929,10 +929,10 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
               {
                 label: "AI Code Review Tool",
                 href: "/ai-code-review-tool",
-                description: "See how RepoMind strengthens context-aware review quality.",
+                description: "See how RepoIQ strengthens context-aware review quality.",
               },
               {
-                label: "Static Analysis vs RepoMind",
+                label: "Static Analysis vs RepoIQ",
                 href: "/static-analysis-vs-repomind",
                 description: "Review a broader methodology-level comparison.",
               },
@@ -943,7 +943,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         title: "Selection guidance by team goal",
         paragraphs: [
-          "If your immediate goal is policy consistency, SonarQube remains foundational. If your immediate goal is deep interpretation and prioritization, RepoMind closes context gaps quickly.",
+          "If your immediate goal is policy consistency, SonarQube remains foundational. If your immediate goal is deep interpretation and prioritization, RepoIQ closes context gaps quickly.",
           "For most teams, the best answer is not either-or. It is better orchestration.",
         ],
       },
@@ -951,8 +951,8 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     comparisonTable: {
       title: "Side-by-Side Comparison",
       caption:
-        "RepoMind and SonarQube compared on context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
-      repomindLabel: "RepoMind",
+        "RepoIQ and SonarQube compared on context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
+      repomindLabel: "RepoIQ",
       alternativeLabel: "SonarQube",
       rows: [
         {
@@ -983,25 +983,25 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       ],
       differentiators: [
         "SonarQube is a strong fit for policy-based code quality governance.",
-        "RepoMind is a strong fit for context-rich interpretation and faster execution planning.",
+        "RepoIQ is a strong fit for context-rich interpretation and faster execution planning.",
         "Combined use can improve both baseline quality and remediation precision.",
       ],
     },
     faq: [
       {
-        question: "Can RepoMind and SonarQube be used together?",
+        question: "Can RepoIQ and SonarQube be used together?",
         answer:
-          "Yes. Many teams pair SonarQube quality gates with RepoMind deep context workflows.",
+          "Yes. Many teams pair SonarQube quality gates with RepoIQ deep context workflows.",
       },
       {
-        question: "Is RepoMind trying to replace SonarQube quality controls?",
+        question: "Is RepoIQ trying to replace SonarQube quality controls?",
         answer:
-          "No. RepoMind adds context-driven interpretation and action planning on top of existing controls.",
+          "No. RepoIQ adds context-driven interpretation and action planning on top of existing controls.",
       },
       {
         question: "Which option is better for onboarding to unfamiliar repositories?",
         answer:
-          "RepoMind is typically better for onboarding speed because it emphasizes architecture and behavior context.",
+          "RepoIQ is typically better for onboarding speed because it emphasizes architecture and behavior context.",
       },
       {
         question: "Which option is better for rule-based CI enforcement?",
@@ -1020,19 +1020,19 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       },
     ],
     ctaTargets: [
-      { label: "Try RepoMind on a Live Repo", href: "/chat", style: "primary" },
+      { label: "Try RepoIQ on a Live Repo", href: "/chat", style: "primary" },
       { label: "Explore AI Code Review", href: "/ai-code-review-tool", style: "secondary" },
       { label: "Open Comparison Hub", href: "/compare", style: "secondary" },
     ],
   },
   "repomind-vs-snyk": {
     slug: "repomind-vs-snyk",
-    title: "RepoMind vs Snyk",
+    title: "RepoIQ vs Snyk",
     metaDescription:
-      "Compare RepoMind vs Snyk for context depth, triage quality, remediation clarity, onboarding speed, and security workflow fit.",
-    h1: "RepoMind vs Snyk: Security Context and Actionability",
+      "Compare RepoIQ vs Snyk for context depth, triage quality, remediation clarity, onboarding speed, and security workflow fit.",
+    h1: "RepoIQ vs Snyk: Security Context and Actionability",
     lead:
-      "Snyk is a strong security platform for broad coverage. RepoMind adds repository-level context that helps teams interpret findings and execute remediation with higher confidence.",
+      "Snyk is a strong security platform for broad coverage. RepoIQ adds repository-level context that helps teams interpret findings and execute remediation with higher confidence.",
     primaryIntent: "repomind vs snyk",
     keywords: [
       "repomind vs snyk",
@@ -1053,9 +1053,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
         ],
       },
       {
-        title: "Where RepoMind strengthens security workflows",
+        title: "Where RepoIQ strengthens security workflows",
         paragraphs: [
-          "RepoMind focuses on contextual interpretation inside repositories. It helps teams translate findings into prioritized engineering action by connecting issues to architecture and behavior paths.",
+          "RepoIQ focuses on contextual interpretation inside repositories. It helps teams translate findings into prioritized engineering action by connecting issues to architecture and behavior paths.",
           "This is particularly useful when alerts are numerous and remediation capacity is limited.",
         ],
         bullets: [
@@ -1067,7 +1067,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         title: "Recommended combined strategy",
         paragraphs: [
-          "Use Snyk for broad security coverage and policy enforcement. Use RepoMind for deep interpretation and fix prioritization in repositories that matter most.",
+          "Use Snyk for broad security coverage and policy enforcement. Use RepoIQ for deep interpretation and fix prioritization in repositories that matter most.",
           "The combination can reduce noise, improve prioritization confidence, and speed remediation delivery.",
         ],
         subsections: [
@@ -1086,7 +1086,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
               {
                 label: "Security Scanner",
                 href: "/security-scanner",
-                description: "Use RepoMind security workflows to prioritize and execute fixes.",
+                description: "Use RepoIQ security workflows to prioritize and execute fixes.",
               },
               {
                 label: "Open Source Security Scanner",
@@ -1100,7 +1100,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       {
         title: "How to choose based on current constraints",
         paragraphs: [
-          "If coverage and governance are your immediate priority, optimize for Snyk-first operations. If prioritization and execution friction are your bottleneck, add RepoMind where deep context is required.",
+          "If coverage and governance are your immediate priority, optimize for Snyk-first operations. If prioritization and execution friction are your bottleneck, add RepoIQ where deep context is required.",
           "Most mature teams benefit from both, with clear ownership boundaries for each workflow.",
         ],
       },
@@ -1108,8 +1108,8 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
     comparisonTable: {
       title: "Side-by-Side Comparison",
       caption:
-        "RepoMind and Snyk compared across context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
-      repomindLabel: "RepoMind",
+        "RepoIQ and Snyk compared across context depth, triage quality, remediation clarity, onboarding speed, and workflow fit.",
+      repomindLabel: "RepoIQ",
       alternativeLabel: "Snyk",
       rows: [
         {
@@ -1140,15 +1140,15 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
       ],
       differentiators: [
         "Snyk is powerful for broad security program coverage and governance.",
-        "RepoMind is strong where repository-level context drives faster remediation decisions.",
+        "RepoIQ is strong where repository-level context drives faster remediation decisions.",
         "A combined model helps teams keep coverage breadth while improving actionability in priority repositories.",
       ],
     },
     faq: [
       {
-        question: "Is RepoMind a direct replacement for Snyk?",
+        question: "Is RepoIQ a direct replacement for Snyk?",
         answer:
-          "Not usually. RepoMind is best used to add repository-level context and prioritization to existing security workflows.",
+          "Not usually. RepoIQ is best used to add repository-level context and prioritization to existing security workflows.",
       },
       {
         question: "When should Snyk be the primary workflow?",
@@ -1156,9 +1156,9 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
           "Snyk is often primary when organizations need broad security coverage and governance across many assets.",
       },
       {
-        question: "When is RepoMind most helpful in security operations?",
+        question: "When is RepoIQ most helpful in security operations?",
         answer:
-          "RepoMind is most helpful when teams need faster triage and clearer remediation paths inside specific repositories.",
+          "RepoIQ is most helpful when teams need faster triage and clearer remediation paths inside specific repositories.",
       },
       {
         question: "Can both tools be used in one process?",
@@ -1166,7 +1166,7 @@ export const SEO_PAGE_DEFINITIONS: Record<string, SeoPageDefinition> = {
           "Yes. Teams commonly pair broad platform scanning with context-rich repository analysis for critical fixes.",
       },
       {
-        question: "Does RepoMind help with developer handoff?",
+        question: "Does RepoIQ help with developer handoff?",
         answer:
           "Yes. Context-aware outputs are designed to help engineering teams move quickly from finding to action.",
       },

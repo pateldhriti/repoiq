@@ -50,7 +50,7 @@ function toCreatePayload(data: SavePostInput, slug: string): Prisma.BlogPostCrea
     title: data.title || "",
     excerpt: data.excerpt || "",
     content: data.content || "",
-    author: data.author || "RepoMind Engineering",
+    author: data.author || "RepoIQ Engineering",
     category: data.category || "Engineering",
     image: data.image || "/assets/landing_page.png",
     keywords: data.keywords ?? null,

@@ -25,15 +25,15 @@ import { getCanonicalSiteUrl } from "@/lib/site-url";
 export const metadata: Metadata = createSeoMetadata({
   title: "About",
   description:
-    "RepoMind is an open-source, browser-first platform for GitHub repository and developer profile analysis. Built by Sameer Verma (IIT Madras, @403errors).",
+    "RepoIQ is an open-source, browser-first platform for GitHub repository and developer profile analysis, based on RepoMind by Sameer Verma (IIT Madras, @403errors).",
   canonical: "/about",
   ogImage: buildOgImageUrl("marketing", { variant: "about" }),
-  ogTitle: "About RepoMind - Built by Sameer Verma",
+  ogTitle: "About RepoIQ",
   ogDescription:
-    "Learn how RepoMind delivers full-context repository analysis, AI code review, and security scanning. Built by Sameer Verma (IIT Madras, @403errors).",
+    "Learn how RepoIQ delivers full-context repository analysis, AI code review, and security scanning. Based on RepoMind by Sameer Verma (IIT Madras, @403errors).",
   keywords: [
-    "RepoMind",
-    "About RepoMind",
+    "RepoIQ",
+    "About RepoIQ",
     "Sameer Verma",
     "IIT Madras",
     "@403errors",
@@ -112,7 +112,7 @@ const workflowSteps = [
   },
   {
     title: "Agentic CAG builds context",
-    description: "RepoMind selects full, relevant files to retain true architecture and logic flow.",
+    description: "RepoIQ selects full, relevant files to retain true architecture and logic flow.",
   },
   {
     title: "Analyze and visualize",
@@ -152,7 +152,7 @@ const galleryItems = [
   },
   {
     title: "Capabilities overview",
-    description: "Everything RepoMind can do in one view.",
+    description: "Everything RepoIQ can do in one view.",
     image: "/assets/repomind_capabilities.png",
   },
 ];
@@ -160,9 +160,9 @@ const galleryItems = [
 const aboutFaqItems = [
   ...FAQ_PAGE_ITEMS.slice(0, 3),
   {
-    question: "Who built RepoMind?",
+    question: "Who built RepoIQ?",
     answer:
-      "RepoMind was built by Sameer Verma, an IIT Madras graduate and AI researcher (GitHub @403errors).",
+      "RepoIQ is built on RepoMind, an open-source project created by Sameer Verma, an IIT Madras graduate and AI researcher (GitHub @403errors).",
   },
 ];
 
@@ -173,18 +173,18 @@ export default function AboutPage() {
     "@type": "Person",
     name: "Sameer Verma",
     alumniOf: "IIT Madras",
-    description: "AI researcher and creator of RepoMind.",
+    description: "AI researcher and creator of RepoMind, the open-source project RepoIQ is built on.",
     sameAs: ["https://github.com/403errors", "https://devsameer.vercel.app"],
     url: `${baseUrl}/about`,
   };
   const aboutSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "About RepoMind",
+    name: "About RepoIQ",
     url: `${baseUrl}/about`,
     mainEntity: {
       "@type": "SoftwareApplication",
-      name: "RepoMind",
+      name: "RepoIQ",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
       url: baseUrl,
@@ -214,16 +214,16 @@ export default function AboutPage() {
               Open Source - Live at repomind.in
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-              About RepoMind
+              About RepoIQ
             </h1>
             <p className="text-lg text-zinc-300 leading-relaxed mb-6">
-              RepoMind is an open-source, browser-first platform for understanding GitHub repositories and developer profiles through Agentic Context-Augmented Generation (CAG). It lets developers build full mental models without cloning, running, or spelunking through endless files.
+              RepoIQ is an open-source, browser-first platform for understanding GitHub repositories and developer profiles through Agentic Context-Augmented Generation (CAG). It lets developers build full mental models without cloning, running, or spelunking through endless files.
             </p>
             <p className="text-zinc-400 leading-relaxed mb-8">
-              The mission is simple: stop reading code in fragments and start understanding it end-to-end. RepoMind connects architecture, dependencies, and behavior into answers you can act on quickly.
+              The mission is simple: stop reading code in fragments and start understanding it end-to-end. RepoIQ connects architecture, dependencies, and behavior into answers you can act on quickly.
             </p>
             <p className="text-sm text-zinc-500 mb-8">
-              Built by{" "}
+              Based on RepoMind by{" "}
               <a
                 href="https://devsameer.vercel.app"
                 target="_blank"
@@ -239,10 +239,10 @@ export default function AboutPage() {
                 href="/chat"
                 className="px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
               >
-                Try RepoMind
+                Try RepoIQ
               </Link>
               <a
-                href="https://github.com/403errors/repomind"
+                href="https://github.com/pateldhriti/repoiq"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-xl border border-zinc-700 text-zinc-200 hover:bg-zinc-900 transition-colors"
@@ -278,7 +278,7 @@ export default function AboutPage() {
               <div className="relative w-full pt-[56.25%]">
                 <iframe
                   src="https://www.youtube.com/embed/3f66xlgpjw0"
-                  title="RepoMind demo"
+                  title="RepoIQ demo"
                   className="absolute inset-0 h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -313,7 +313,7 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              Who RepoMind Is For
+              Who RepoIQ Is For
             </h2>
             <p className="text-zinc-400 text-lg">
               Built for developers who need fast clarity, not another slow setup cycle.
@@ -343,10 +343,10 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto">
           <div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              What RepoMind Does
+              What RepoIQ Does
             </h2>
             <p className="text-zinc-400 text-lg mb-8">
-              From architecture clarity to security insights, RepoMind turns entire repositories into an understandable, actionable narrative.
+              From architecture clarity to security insights, RepoIQ turns entire repositories into an understandable, actionable narrative.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {capabilityCards.map((item) => {
@@ -372,7 +372,7 @@ export default function AboutPage() {
       <section className="relative z-10 px-6 py-20 border-t border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">How RepoMind Works</h2>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">How RepoIQ Works</h2>
             <p className="text-zinc-400 text-lg">
               A workflow designed for understanding, not just retrieval.
             </p>
@@ -405,7 +405,7 @@ export default function AboutPage() {
                 <h3 className="text-xl font-semibold">Architecture-first answers</h3>
               </div>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                RepoMind connects entrypoints, services, and dependencies so you can reason about behavior end-to-end, not just isolated files.
+                RepoIQ connects entrypoints, services, and dependencies so you can reason about behavior end-to-end, not just isolated files.
               </p>
               <div className="mt-4 flex items-center gap-2 text-xs text-zinc-500">
                 <Rocket className="w-4 h-4" />
@@ -421,7 +421,7 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Product Visuals</h2>
             <p className="text-zinc-400 text-lg">
-              Screens and flows from RepoMind in action.
+              Screens and flows from RepoIQ in action.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -469,7 +469,7 @@ export default function AboutPage() {
               Full Context Beats Fragmented Retrieval
             </h2>
             <p className="text-zinc-400 text-lg mb-6">
-              Standard &ldquo;chat with your code&rdquo; tools often rely on RAG-style chunking. RepoMind uses Agentic CAG to pull complete, relevant files so the model sees the real architecture and logic flow.
+              Standard &ldquo;chat with your code&rdquo; tools often rely on RAG-style chunking. RepoIQ uses Agentic CAG to pull complete, relevant files so the model sees the real architecture and logic flow.
             </p>
             <ul className="space-y-3 text-sm text-zinc-300">
               <li className="flex items-start gap-3">
@@ -498,13 +498,13 @@ export default function AboutPage() {
               Founder Story
             </div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              Built by Sameer Verma
+              Built on RepoMind
             </h2>
             <p className="text-zinc-300 text-lg leading-relaxed mb-4">
-              Sameer Verma is an IIT Madras graduate, GitHub <span className="text-white font-semibold">@403errors</span>, and an AI researcher. RepoMind started as a personal project when he needed a faster way to understand GitHub repositories without hitting paywalls or waiting endlessly for fragmented answers.
+              Sameer Verma is an IIT Madras graduate, GitHub <span className="text-white font-semibold">@403errors</span>, and an AI researcher. He created RepoMind as a personal project when he needed a faster way to understand GitHub repositories without hitting paywalls or waiting endlessly for fragmented answers.
             </p>
             <p className="text-zinc-400 leading-relaxed mb-6">
-              The result is RepoMind (repomind.in): a fully open-source tool that uses Agentic CAG instead of RAG to keep codebase context intact and make repository understanding dramatically faster.
+              The result was RepoMind (repomind.in): a fully open-source tool that uses Agentic CAG instead of RAG to keep codebase context intact and make repository understanding dramatically faster. RepoIQ builds on that foundation.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -527,7 +527,7 @@ export default function AboutPage() {
                 href="/chat"
                 className="px-5 py-2 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
               >
-                Try RepoMind
+                Try RepoIQ
               </Link>
             </div>
           </div>
@@ -535,7 +535,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-3 mb-4">
               <Image
                 src="/1080x1080.png"
-                alt="RepoMind logo"
+                alt="RepoIQ logo"
                 width={64}
                 height={64}
                 className="rounded-2xl"
@@ -547,14 +547,14 @@ export default function AboutPage() {
             </div>
             <div className="space-y-4 text-sm text-zinc-400">
               <p>
-                RepoMind is live and free to use for public repository analysis, with fair-use limits on heavy tool calls to keep the platform fast and accessible.
+                RepoIQ is live and free to use for public repository analysis, with fair-use limits on heavy tool calls to keep the platform fast and accessible.
               </p>
               <p>
                 Anonymous users can run Lite analysis, while signed-in users unlock higher limits and Thinking mode for deeper context.
               </p>
             </div>
             <div className="mt-6 rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-xs text-zinc-500">
-              <span className="text-zinc-300 font-semibold">Open source repo:</span> github.com/403errors/repomind
+              <span className="text-zinc-300 font-semibold">Open source repo:</span> github.com/pateldhriti/repoiq (based on github.com/403errors/repomind)
             </div>
           </div>
         </div>
@@ -567,7 +567,7 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Frequently Asked</h2>
-            <p className="text-zinc-400 text-lg">Quick answers from the RepoMind workflow.</p>
+            <p className="text-zinc-400 text-lg">Quick answers from the RepoIQ workflow.</p>
           </div>
           <div className="space-y-4">
             {aboutFaqItems.map((item) => (
@@ -589,7 +589,7 @@ export default function AboutPage() {
             Ready to explore
           </div>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-            Try RepoMind on your next repository
+            Try RepoIQ on your next repository
           </h2>
           <p className="text-zinc-400 text-lg mb-8">
             Paste a GitHub URL and get architecture, review, and security insights instantly.
@@ -599,7 +599,7 @@ export default function AboutPage() {
               href="/chat"
               className="px-6 py-3 rounded-xl bg-white text-black font-semibold hover:bg-zinc-200 transition-colors"
             >
-              Try RepoMind
+              Try RepoIQ
             </Link>
             <Link
               href="/github-repository-analysis"

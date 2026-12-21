@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -18,6 +19,16 @@ const eslintConfig = defineConfig([
           ignoreRestSiblings: true,
         },
       ],
+    },
+  },
+  {
+    // Enforce the full jsx-a11y recommended set (eslint-config-next enables only a few rules).
+    // The plugin itself is already registered by eslint-config-next.
+    files: ["**/*.{jsx,tsx}"],
+    rules: {
+      ...jsxA11y.flatConfigs.recommended.rules,
+      // Label text is often wrapped in a few layers of styling elements.
+      "jsx-a11y/label-has-associated-control": ["error", { depth: 4 }],
     },
   },
   {

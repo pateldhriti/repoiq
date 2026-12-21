@@ -33,10 +33,10 @@ describe("buildRepoMindPrompt", () => {
     it("includes conversation history when provided", () => {
         const result = buildRepoMindPrompt({
             ...baseParams,
-            historyText: "User: Hello\n\nRepoMind: Hi there",
+            historyText: "User: Hello\n\nRepoIQ: Hi there",
         });
         expect(result).toContain("User: Hello");
-        expect(result).toContain("RepoMind: Hi there");
+        expect(result).toContain("RepoIQ: Hi there");
     });
 
     it("returns a non-empty string", () => {
@@ -45,9 +45,9 @@ describe("buildRepoMindPrompt", () => {
         expect(result.length).toBeGreaterThan(100);
     });
 
-    it("includes RepoMind persona instructions", () => {
+    it("includes RepoIQ persona instructions", () => {
         const result = buildRepoMindPrompt(baseParams);
-        expect(result).toContain("RepoMind");
+        expect(result).toContain("RepoIQ");
     });
 
     it("enforces repository-topic scope in repo chat", () => {
@@ -266,7 +266,7 @@ describe("buildRepoMindVisualPrompt", () => {
             question: "Create a flowchart for build pipeline",
         });
 
-        expect(prompt).toContain("You are RepoMind Visual Composer.");
+        expect(prompt).toContain("You are RepoIQ Visual Composer.");
         expect(prompt).toContain("OUTPUT CONTRACT:");
         expect(prompt).toContain("Owner: octocat");
         expect(prompt).toContain("Repo: myproject");
@@ -290,7 +290,7 @@ describe("formatHistoryText", () => {
         const result = formatHistoryText([
             { role: "model", content: "Hi back!" },
         ]);
-        expect(result).toContain("RepoMind: Hi back!");
+        expect(result).toContain("RepoIQ: Hi back!");
     });
 
     it("formats multi-turn conversation with separator", () => {
@@ -300,7 +300,7 @@ describe("formatHistoryText", () => {
             { role: "user", content: "Q2" },
         ]);
         expect(result).toContain("User: Q1");
-        expect(result).toContain("RepoMind: A1");
+        expect(result).toContain("RepoIQ: A1");
         expect(result).toContain("User: Q2");
     });
 
@@ -310,6 +310,6 @@ describe("formatHistoryText", () => {
             { role: "model", content: "y" },
         ]);
         expect(result).toMatch(/User:/);
-        expect(result).toMatch(/RepoMind:/);
+        expect(result).toMatch(/RepoIQ:/);
     });
 });

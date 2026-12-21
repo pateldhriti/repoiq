@@ -35,8 +35,8 @@ export function buildRootStructuredData() {
         "@type": "WebSite",
         "@id": `${baseUrl}#website`,
         url: baseUrl,
-        name: "RepoMind",
-        alternateName: ["RepoMind AI"],
+        name: "RepoIQ",
+        alternateName: ["RepoIQ AI"],
         potentialAction: {
           "@type": "SearchAction",
           target: `${baseUrl}/chat?q={search_term_string}`,
@@ -46,7 +46,7 @@ export function buildRootStructuredData() {
       {
         "@type": "Organization",
         "@id": `${baseUrl}#organization`,
-        name: "RepoMind",
+        name: "RepoIQ",
         url: baseUrl,
         logo: {
           "@type": "ImageObject",
@@ -54,7 +54,7 @@ export function buildRootStructuredData() {
           width: 500,
           height: 500,
         },
-        sameAs: ["https://github.com/403errors/repomind"],
+        sameAs: ["https://github.com/pateldhriti/repoiq"],
       },
     ],
   };
@@ -127,7 +127,7 @@ export function buildBlogPostingStructuredData(input: {
     },
     publisher: {
       "@type": "Organization",
-      name: "RepoMind",
+      name: "RepoIQ",
       logo: {
         "@type": "ImageObject",
         url: `${getCanonicalSiteUrl()}/no-bg-repomind.png`,

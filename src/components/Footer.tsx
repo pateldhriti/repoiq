@@ -20,7 +20,7 @@ import { toast } from "sonner";
 import Link from "next/link";
 
 const socialLinks = [
-    { name: "GitHub", icon: Github, href: "https://github.com/403errors/repomind" },
+    { name: "GitHub", icon: Github, href: "https://github.com/pateldhriti/repoiq" },
     { name: "Twitter", icon: Twitter },
     { name: "LinkedIn", icon: Linkedin },
 ];
@@ -217,12 +217,12 @@ export default function Footer() {
                         <p className="text-zinc-600 text-[11px] font-medium tracking-tight">
                             © {new Date().getFullYear()} REPOIQ. BASED ON{" "}
                             <a
-                                href="https://github.com/403errors/repomind"
+                                href="https://github.com/pateldhriti/repoiq"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="underline hover:text-zinc-300 transition-colors"
                             >
-                                REPOMIND
+                                REPOIQ
                             </a>{" "}
                             (MIT LICENSE).
                         </p>

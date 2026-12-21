@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+### Security
+- **Chat API limits**: `/api/chat/repo` and `/api/chat/profile` cap query length (32k chars), history (last 10 messages, 16k chars each) and file paths (100k), reject malformed JSON with `400`, oversized input with `413`, and require `repoDetails.owner/repo`.
+- **Mermaid fixer limits**: `/api/fix-mermaid` caps diagram size (20k chars) and auxiliary fields before calling the model.
+- **No internal error leakage**: API routes return generic `500` messages instead of raw provider/database errors.
+- **Blog uploads**: only PNG/JPEG/GIF/WebP/AVIF up to 10 MB, sanitized `blog/` paths, random suffixes to prevent overwrites; SVG is rejected.
+- **Security badge**: SVG text is XML-escaped and invalid `owner/repo` values are rejected before storage lookups.
+
+### Fixed
+- **User avatar**: a failed avatar load no longer sticks after switching users, and stale responses can no longer overwrite the current avatar.
+- **README previews**: relative image paths such as `../assets/img.png` now resolve correctly.
+- **Trending page**: unknown `?tier=` values fall back to weekly instead of rendering an empty page.
+- **Traffic estimate script**: the total-queries fallback is now actually printed when ChatRun data is unavailable.
+- **Blog build resilience**: blog post static generation no longer fails the whole build when the database is unreachable.
+
+### Developer Experience
+- `prisma generate`, tests and builds' compile step work on a fresh clone without `DATABASE_URL`.
+- Lint-baseline scripts work on Windows (no longer spawn `npx` directly).
+- ESLint and TypeScript are clean: fixed 63 lint problems and 41 type errors, removed dead code and stale one-off scripts (`replace.py`, `replace_svg.js`).
+- Added `npm run typecheck`, a Node engine requirement (`>=20.9.0`), and a CI workflow running lint, type-check and tests.
+- `InstallPWA`, `TrustedByMarquee` and `UserAvatar` no longer set state synchronously inside effects.
+
 ## [v1.3.6] - 2026-02-23
 ### Added
 - **Hierarchical Pruning**: Multi-stage file selection engine for repositories with 1,000+ files using Gemini 3 Flash.

@@ -9,6 +9,15 @@ vi.mock("@/lib/gemini", () => ({
     fixMermaidSyntax: fixMermaidSyntaxMock,
 }));
 
+const { checkRateLimitMock } = vi.hoisted(() => ({
+    checkRateLimitMock: vi.fn().mockResolvedValue({ allowed: true, limit: 20, remaining: 19, resetSeconds: 60 }),
+}));
+
+vi.mock("@/lib/rate-limit", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("@/lib/rate-limit")>()),
+    checkRateLimit: checkRateLimitMock,
+}));
+
 import { POST } from "@/app/api/fix-mermaid/route";
 
 describe("POST /api/fix-mermaid", () => {
@@ -113,5 +122,19 @@ describe("POST /api/fix-mermaid", () => {
 
         expect(response.status).toBe(500);
         expect(await response.json()).toEqual({ error: "Internal server error" });
+    });
+
+    it("returns 429 without calling the model when rate limited", async () => {
+        checkRateLimitMock.mockResolvedValueOnce({ allowed: false, limit: 20, remaining: 0, resetSeconds: 5 });
+        const request = new NextRequest("http://localhost/api/fix-mermaid", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ code: "flowchart TD\nA-->B" }),
+        });
+
+        const response = await POST(request);
+
+        expect(response.status).toBe(429);
+        expect(fixMermaidSyntaxMock).not.toHaveBeenCalled();
     });
 });

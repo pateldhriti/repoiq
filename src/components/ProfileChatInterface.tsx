@@ -683,7 +683,7 @@ export function ProfileChatInterface({
                 removeMessageById(modelMsgId);
             } else if (isPayloadTooLarge) {
                 toast.error("Request too large", {
-                    description: "The profile context is too large. Ask a narrower question and try again.",
+                    description: (error instanceof Error && error.message) || "The profile context is too large. Ask a narrower question and try again.",
                     duration: 5000,
                 });
             } else if (isRateLimitError(error)) {

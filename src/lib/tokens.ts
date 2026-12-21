@@ -83,6 +83,10 @@ export function getRateLimitErrorMessage(error: unknown): string {
             ? (error as { message: string }).message
             : "";
 
+    // RepoIQ's own API rate limiter already returns a specific, user-facing message.
+    if (message.startsWith('Too many requests')) {
+        return message;
+    }
     if (message.includes('GitHub')) {
         return 'GitHub API rate limit exceeded. Please try again in a few minutes.';
     }

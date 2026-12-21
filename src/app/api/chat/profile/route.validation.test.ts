@@ -49,6 +49,15 @@ vi.mock("@/lib/db", () => ({
     },
 }));
 
+const { checkRateLimitMock } = vi.hoisted(() => ({
+    checkRateLimitMock: vi.fn().mockResolvedValue({ allowed: true, limit: 20, remaining: 19, resetSeconds: 60 }),
+}));
+
+vi.mock("@/lib/rate-limit", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("@/lib/rate-limit")>()),
+    checkRateLimit: checkRateLimitMock,
+}));
+
 import { POST } from "@/app/api/chat/profile/route";
 
 const signedInSession = { user: { id: "user_1", username: "octocat" } };
@@ -249,6 +258,18 @@ describe("POST /api/chat/profile — validation and lifecycle", () => {
 
             expect(response.headers.get("set-cookie") ?? "").not.toContain("rm_anon_id");
             expect(getAnonymousCookieIdFromActorIdMock).not.toHaveBeenCalled();
+        });
+    });
+
+    describe("rate limiting", () => {
+        it("returns 429 before calling the model when the limit is exceeded", async () => {
+            checkRateLimitMock.mockResolvedValueOnce({ allowed: false, limit: 20, remaining: 0, resetSeconds: 12 });
+
+            const response = await POST(buildRequest({ query: "hi", profileContext: {} }));
+
+            expect(response.status).toBe(429);
+            expect(response.headers.get("retry-after")).toBe("12");
+            expect(processProfileQueryStreamMock).not.toHaveBeenCalled();
         });
     });
 });

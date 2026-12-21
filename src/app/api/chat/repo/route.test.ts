@@ -44,6 +44,15 @@ vi.mock("@/lib/actor-id", () => ({
     isValidAnonymousCookieId: vi.fn().mockReturnValue(false),
 }));
 
+const { checkRateLimitMock } = vi.hoisted(() => ({
+    checkRateLimitMock: vi.fn().mockResolvedValue({ allowed: true, limit: 20, remaining: 19, resetSeconds: 60 }),
+}));
+
+vi.mock("@/lib/rate-limit", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("@/lib/rate-limit")>()),
+    checkRateLimit: checkRateLimitMock,
+}));
+
 import { POST } from "@/app/api/chat/repo/route";
 
 describe("POST /api/chat/repo", () => {
@@ -418,6 +427,47 @@ describe("POST /api/chat/repo", () => {
 
             expect(response.status).toBe(500);
             expect(await response.json()).toEqual({ error: "An unexpected error occurred." });
+        });
+    });
+
+    describe("rate limiting", () => {
+        const request = () =>
+            new NextRequest("http://localhost/api/chat/repo", {
+                method: "POST",
+                body: JSON.stringify({ query: "hi", repoDetails: { owner: "o", repo: "r" } }),
+                headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.9" },
+            });
+
+        it("returns 429 before calling the model when the limit is exceeded", async () => {
+            authMock.mockResolvedValue(null);
+            checkRateLimitMock.mockResolvedValueOnce({ allowed: false, limit: 20, remaining: 0, resetSeconds: 30 });
+
+            const response = await POST(request());
+
+            expect(response.status).toBe(429);
+            expect(response.headers.get("retry-after")).toBe("30");
+            expect((await response.json()).code).toBe("RATE_LIMITED");
+            expect(generateAnswerStreamMock).not.toHaveBeenCalled();
+        });
+
+        it("applies the anonymous limit by IP and the signed-in limit by user id", async () => {
+            generateAnswerStreamMock.mockImplementation(async function* () {
+                yield { type: "complete", relevantFiles: [] };
+            });
+
+            authMock.mockResolvedValue(null);
+            await (await POST(request())).text();
+            expect(checkRateLimitMock).toHaveBeenLastCalledWith(
+                expect.objectContaining({ name: "chat", limit: 20 }),
+                expect.stringMatching(/^ip:/)
+            );
+
+            authMock.mockResolvedValue({ user: { id: "user_9" } });
+            await (await POST(request())).text();
+            expect(checkRateLimitMock).toHaveBeenLastCalledWith(
+                expect.objectContaining({ name: "chat", limit: 60 }),
+                "user:user_9"
+            );
         });
     });
 });

@@ -255,7 +255,14 @@ The chat and diagram-fix APIs enforce limits on the server and return `400` for 
 - Chat history: the last 10 messages, up to 16,000 characters each
 - Mermaid diagram fix: up to 20,000 characters
 
-Limits are defined in [`src/lib/request-limits.ts`](src/lib/request-limits.ts).
+Requests are also rate limited per minute, returning `429` with a `Retry-After` header when exceeded:
+
+| Endpoint | Anonymous (per IP) | Signed in (per user) |
+| --- | --- | --- |
+| Repo and profile chat | 20 / min | 60 / min |
+| Mermaid diagram fix | 20 / min | 20 / min |
+
+Size limits are defined in [`src/lib/request-limits.ts`](src/lib/request-limits.ts) and rate limits in [`src/lib/rate-limit.ts`](src/lib/rate-limit.ts). If the KV store is unavailable, rate limiting is skipped rather than blocking requests.
 
 </details>
 

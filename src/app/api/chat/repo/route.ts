@@ -16,6 +16,12 @@ import type { ModelPreference } from "@/lib/ai-client";
 import { normalizeModelPreference, resolveVisualModelPreference } from "@/lib/visual-intent";
 import type { GitHubProfile } from "@/lib/github";
 import {
+    RATE_LIMITS,
+    checkRateLimit,
+    getRateLimitIdentifier,
+    rateLimitExceededResponse,
+} from "@/lib/rate-limit";
+import {
     BadRequestError,
     normalizeChatQuery,
     readJsonObject,
@@ -45,6 +51,15 @@ export async function POST(req: NextRequest) {
 
         const userId = getSessionUserId(session);
         const audience: CacheAudience = userId ? "authenticated" : "anonymous";
+
+        // Reject request bursts before parsing the body or calling the model.
+        const rateLimit = await checkRateLimit(
+            userId ? RATE_LIMITS.chatAuthenticated : RATE_LIMITS.chatAnonymous,
+            getRateLimitIdentifier(req.headers, userId)
+        );
+        if (!rateLimit.allowed) {
+            return rateLimitExceededResponse(rateLimit);
+        }
         const anonCookieValue = req.cookies.get(ANON_COOKIE_NAME)?.value ?? null;
         const validAnonCookie = isValidAnonymousCookieId(anonCookieValue) ? anonCookieValue : null;
         const actorId = userId ?? getAnonymousActorId(req.headers, validAnonCookie);

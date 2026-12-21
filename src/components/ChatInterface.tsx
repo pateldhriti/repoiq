@@ -882,7 +882,7 @@ export function ChatInterface({ repoContext, onToggleSidebar, initialPrompt }: C
                 removeMessageById(modelMsgId);
             } else if (isPayloadTooLarge) {
                 toast.error("Request too large", {
-                    description: "This repository is large. Ask about a specific folder or feature and try again.",
+                    description: (error instanceof Error && error.message) || "This repository is large. Ask about a specific folder or feature and try again.",
                     duration: 5000,
                 });
             } else if (isRateLimitError(error)) {

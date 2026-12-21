@@ -293,7 +293,7 @@ describe("generateMermaidFromJSON", () => {
             },
         });
         expect(result).not.toBeNull();
-        expect(result.length).toBeGreaterThan(0);
+        expect(result?.length ?? 0).toBeGreaterThan(0);
     });
 
     it("generates a typed sequence diagram", () => {

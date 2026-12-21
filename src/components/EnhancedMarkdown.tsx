@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useCallback } from "react";
+import { useMemo, useCallback, type ComponentPropsWithoutRef } from "react";
 import ReactMarkdown from "react-markdown";
-import type { Components } from "react-markdown";
+import type { Components, ExtraProps } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize from "rehype-sanitize";
@@ -10,7 +10,7 @@ import { RepoCard } from "./RepoCard";
 import { DeveloperCard } from "./DeveloperCard";
 import { SmartLink } from "./SmartLink";
 import { Mermaid } from "./Mermaid";
-import { FileIcon, FolderIcon } from "./FileIcon";
+import { FolderIcon } from "./FileIcon";
 import { ArrowUpRight } from "lucide-react";
 import { generateMermaidFromJSON } from "@/lib/diagram-utils";
 
@@ -106,17 +106,18 @@ export function EnhancedMarkdown({ content, components, currentOwner, currentRep
     }, [fileTree]);
 
     const mergedComponents = useMemo(() => ({
-        a: (props: any) => (
+        a: (props: ComponentPropsWithoutRef<"a">) => (
             <SmartLink
                 {...props}
                 currentOwner={currentOwner}
                 currentRepo={currentRepo}
             />
         ),
-        img: (props: any) => {
+        img: (props: ComponentPropsWithoutRef<"img">) => {
             const { src, alt, ...rest } = props;
             if (!src) return null;
             return (
+                // eslint-disable-next-line @next/next/no-img-element -- arbitrary markdown image URLs
                 <img 
                     src={src} 
                     alt={alt || ""} 
@@ -125,8 +126,9 @@ export function EnhancedMarkdown({ content, components, currentOwner, currentRep
                 />
             );
         },
-        code(props: any) {
-            const { children, className, node, ...rest } = props;
+        code(props: ComponentPropsWithoutRef<"code"> & ExtraProps) {
+            // `node` is the hast node from react-markdown; drop it so it is not spread onto the DOM.
+            const { children, className, node: _node, ...rest } = props;
             const match = /language-([\w-]+)/.exec(className || "");
             const isMermaid = match && match[1] === "mermaid";
             const isMermaidJson = match && match[1] === "mermaid-json";
@@ -240,7 +242,7 @@ export function EnhancedMarkdown({ content, components, currentOwner, currentRep
                 </code>
             );
         },
-        p: ({ children }: any) => <div className="mb-6 last:mb-0 leading-relaxed">{children}</div>,
+        p: ({ children }: ComponentPropsWithoutRef<"p">) => <div className="mb-6 last:mb-0 leading-relaxed">{children}</div>,
         ...components
     }), [currentOwner, currentRepo, components, fileTree, isStreaming, resolvePath]);
 

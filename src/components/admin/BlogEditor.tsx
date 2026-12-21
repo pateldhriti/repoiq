@@ -119,7 +119,9 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
       });
 
       if (!response.ok) {
-        throw new Error('Upload failed');
+        // Surface the server's reason (unsupported type, too large, ...) instead of a generic error.
+        const payload = await response.json().catch(() => null) as { error?: unknown } | null;
+        throw new Error(typeof payload?.error === "string" ? payload.error : `Upload failed (HTTP ${response.status})`);
       }
 
       const blob = await response.json();
@@ -132,7 +134,8 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
       }
     } catch (error) {
       console.error("Upload failed:", error);
-      alert("Failed to upload image. Please check your connection and try again.");
+      const reason = error instanceof Error ? error.message : "Please check your connection and try again.";
+      alert(`Failed to upload image. ${reason}`);
     } finally {
       setIsUploading(false);
     }
@@ -225,7 +228,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
                   <div className="w-px h-4 bg-white/10 mx-1" />
                   <button type="button" onClick={() => handleInsertMarkdown("- ")} className="hover:text-white transition-colors px-1 text-sm" title="Bullet List">•</button>
                   <button type="button" onClick={() => handleInsertMarkdown("1. ")} className="hover:text-white transition-colors px-1 text-sm" title="Numbered List">1.</button>
-                  <button type="button" onClick={() => handleInsertMarkdown("> ")} className="hover:text-white transition-colors px-1 text-sm" title="Blockquote">"</button>
+                  <button type="button" onClick={() => handleInsertMarkdown("> ")} className="hover:text-white transition-colors px-1 text-sm" title="Blockquote">&ldquo;</button>
                   <div className="w-px h-4 bg-white/10 mx-1" />
                   <button type="button" onClick={() => handleInsertMarkdown("[", "](url)")} className="hover:text-white transition-colors px-1 text-sm" title="Link">🔗</button>
                   <button 
@@ -374,6 +377,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
               >
                 {post.image ? (
                   <div className="absolute inset-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- live preview of a just-uploaded image URL */}
                     <img
                       src={post.image}
                       alt="Preview"

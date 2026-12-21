@@ -22,6 +22,7 @@ vi.mock("@/lib/cache", () => ({
 }));
 
 import { generateMetadata } from "./page";
+import { getFirstOgImage, getRobots } from "@/test-utils/metadata";
 
 describe("repository metadata", () => {
     beforeEach(() => {
@@ -38,7 +39,7 @@ describe("repository metadata", () => {
         });
 
         expect(metadata.title).toBe("acme/widget");
-        expect(metadata.robots?.index).toBe(true);
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/repository-analysis.png");
+        expect(getRobots(metadata).index).toBe(true);
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/repository-analysis.png");
     });
 });

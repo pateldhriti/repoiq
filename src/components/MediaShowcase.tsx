@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Youtube, BookOpen, ArrowRight } from "lucide-react";
-import Image from "next/image";
 
 const mediaItems = [
     {

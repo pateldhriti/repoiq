@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { searchRepoIndex, tokenizeText, type RepoIndex } from "@/lib/services/repo-index-service";
+import { searchRepoIndex, type RepoIndex } from "@/lib/services/repo-index-service";
 
 const {
     getGenAIMock,
@@ -180,7 +180,7 @@ describe("File Selection Quality - Comprehensive Test Suite (P1-P5)", () => {
             // Verify candidate pool was capped at 50
             const promptCall = generateContentMock.mock.calls[0][0];
             const candidateSection = promptCall.match(/Candidate Files[\s\S]*?\n\n/)?.[0] || "";
-            const candidateLines = candidateSection.split('\n').filter(line => line.startsWith('src/'));
+            const candidateLines = candidateSection.split('\n').filter((line: string) => line.startsWith('src/'));
             
             expect(candidateLines.length).toBeLessThanOrEqual(50);
         });

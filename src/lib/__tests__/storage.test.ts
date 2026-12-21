@@ -177,7 +177,8 @@ describe("saveConversation and loadConversation", () => {
     });
 
     it("serializes cloud save and clear mutations so clear runs last", async () => {
-        let releasePost: (() => void) | null = null;
+        // Initialized to a no-op so TypeScript does not narrow it to `null` across the closure.
+        let releasePost: () => void = () => {};
         const postGate = new Promise<void>((resolve) => {
             releasePost = resolve;
         });
@@ -217,7 +218,7 @@ describe("saveConversation and loadConversation", () => {
         expect(fetchMock).toHaveBeenCalledTimes(1);
         expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("POST");
 
-        releasePost?.();
+        releasePost();
         await savePromise;
         await clearPromise;
 

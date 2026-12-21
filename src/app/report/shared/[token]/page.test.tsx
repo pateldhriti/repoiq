@@ -43,6 +43,7 @@ vi.mock("@/lib/analytics", () => ({
 }));
 
 import SharedReportByTokenPage, { generateMetadata } from "@/app/report/shared/[token]/page";
+import { getFirstOgImage, getRobots } from "@/test-utils/metadata";
 
 const scan = {
     id: "scan_1",
@@ -76,8 +77,8 @@ describe("shared report page token resolution", () => {
         });
 
         expect(metadata.title).toBe("Invalid Share Link");
-        expect(metadata.robots?.index).toBe(false);
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/homepage.png");
+        expect(getRobots(metadata).index).toBe(false);
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/homepage.png");
     });
 
     it("builds detailed metadata for valid shared reports", async () => {
@@ -94,8 +95,8 @@ describe("shared report page token resolution", () => {
         });
 
         expect(metadata.title).toBe("Shared Security Report: acme/widget");
-        expect(metadata.robots?.index).toBe(false);
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/security-scan-report.png");
+        expect(getRobots(metadata).index).toBe(false);
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/security-scan-report.png");
     });
 
     it("tracks invalid link events", async () => {

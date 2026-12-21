@@ -1,6 +1,6 @@
 
 import { config } from "dotenv";
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from "prisma/config";
 
 if (!process.env.VERCEL) {
   config({ path: ".env.local" });
@@ -21,8 +21,10 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   engine: "classic",
+  // Avoid running migrations through pooled URLs; advisory locks require a direct connection.
+  // An empty URL is allowed here so `prisma generate` (and therefore `npm run build`/tests) works
+  // on a fresh clone without a database; commands that need a connection still fail clearly.
   datasource: {
-    // Avoid running migrations through pooled URLs; advisory locks require a direct connection.
-    url: prismaCliDatabaseUrl ?? env("DATABASE_URL"),
+    url: prismaCliDatabaseUrl ?? "",
   },
 });

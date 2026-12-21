@@ -343,7 +343,6 @@ function reportSpec(params: URLSearchParams, baseUrl: string): OgCardSpec {
     const grade = normalizeMetaText(params.get("grade"));
     const trend = normalizeMetaText(params.get("trend"));
     const depth = normalizeMetaText(params.get("depth"));
-    const shared = normalizeMetaText(params.get("shared"));
     const accent = normalizeAccent(params.get("accent"), critical > 0 ? "#ef4444" : "#22c55e");
 
     return {
@@ -563,7 +562,7 @@ export function OgCard({ spec }: { spec: OgCardSpec }) {
                         overflow: "hidden",
                         padding: "4px"
                     }}>
-                        <img src={logoUrl} width={isSplit ? 70 : 120} height={isSplit ? 70 : 120} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <img src={logoUrl} alt="" width={isSplit ? 70 : 120} height={isSplit ? 70 : 120} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
                 </div>
 
@@ -662,8 +661,9 @@ export function OgCard({ spec }: { spec: OgCardSpec }) {
                         background: `radial-gradient(circle, ${accentColor}33, transparent 70%)`,
                     }} />
                     
-                    <img 
-                        src={spec.asset} 
+                    <img
+                        src={spec.asset}
+                        alt="" 
                         style={{ 
                             width: '100%', 
                             height: '100%', 

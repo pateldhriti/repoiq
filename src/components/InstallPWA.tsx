@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
 
@@ -33,17 +33,28 @@ function isInstalled(): boolean {
     return displayModeStandalone || displayModeFullscreen || displayModeMinimalUi || iosStandalone || androidTrustedWebApp;
 }
 
+function subscribeToDisplayMode(onChange: () => void): () => void {
+    const media = window.matchMedia("(display-mode: standalone)");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+}
+
+function subscribeToNothing(): () => void {
+    return () => {};
+}
+
+const getServerSnapshot = () => false;
+
 export function InstallPWA() {
     const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-    const [isIOS, setIsIOS] = useState(false);
-    const [installed, setInstalled] = useState(false);
+    const [justInstalled, setJustInstalled] = useState(false);
     const [visible, setVisible] = useState(false);
+    // Read browser-only state via useSyncExternalStore so SSR renders nothing and hydration stays consistent.
+    const isIOS = useSyncExternalStore(subscribeToNothing, isIosDevice, getServerSnapshot);
+    const installedByDisplayMode = useSyncExternalStore(subscribeToDisplayMode, isInstalled, getServerSnapshot);
+    const installed = installedByDisplayMode || justInstalled;
 
     useEffect(() => {
-        setIsIOS(isIosDevice());
-        setInstalled(isInstalled());
-
-        const media = window.matchMedia("(display-mode: standalone)");
         const handleBeforeInstallPrompt = (e: Event) => {
             // Prevent the mini-infobar from appearing on mobile
             e.preventDefault();
@@ -51,34 +62,27 @@ export function InstallPWA() {
             setDeferredPrompt(e as BeforeInstallPromptEvent);
         };
         const handleAppInstalled = () => {
-            setInstalled(true);
+            setJustInstalled(true);
             setDeferredPrompt(null);
-        };
-        const handleDisplayModeChange = () => {
-            setInstalled(isInstalled());
         };
 
         window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
         window.addEventListener("appinstalled", handleAppInstalled);
-        media.addEventListener("change", handleDisplayModeChange);
 
         return () => {
             window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
             window.removeEventListener("appinstalled", handleAppInstalled);
-            media.removeEventListener("change", handleDisplayModeChange);
         };
     }, []);
 
-    useEffect(() => {
-        const shouldShow = !installed && (Boolean(deferredPrompt) || isIOS);
-        if (!shouldShow) {
-            setVisible(false);
-            return;
-        }
+    const shouldShow = !installed && (Boolean(deferredPrompt) || isIOS);
 
+    useEffect(() => {
+        if (!shouldShow) return;
+        // Delay the reveal slightly so the entrance transition plays after mount.
         const timer = window.setTimeout(() => setVisible(true), 120);
         return () => window.clearTimeout(timer);
-    }, [deferredPrompt, installed, isIOS]);
+    }, [shouldShow]);
 
     const handleInstallClick = async () => {
         if (isIOS) {
@@ -105,7 +109,7 @@ export function InstallPWA() {
         }
     };
 
-    if (installed || (!deferredPrompt && !isIOS)) return null;
+    if (!shouldShow) return null;
 
     return (
         <button

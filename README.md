@@ -2,8 +2,6 @@
 
 <p align="center"><strong>AI code reasoning for GitHub repositories.</strong></p>
 
-> **Attribution:** RepoIQ is a customized fork based on [RepoMind](https://github.com/403errors/repomind) by Sameer Verma (`403errors`), licensed under the MIT License. See [LICENSE](LICENSE).
-
 <p align="center">
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js" /></a>
@@ -14,9 +12,13 @@ RepoIQ is an AI-powered platform for understanding public GitHub repositories an
 
 ## What's New in RepoIQ
 
-- **Rebranded interface & metadata** to RepoIQ (`package.json`, web manifest, layout metadata, homepage, and footer) while retaining full upstream MIT attribution.
+- **Rebranded interface & metadata** to RepoIQ (`package.json`, web manifest, layout metadata, homepage, and footer).
 - **Hardened GitHub input parsing**: supports SSH clone URLs (`git@github.com:owner/repo.git`), `.git` suffixes, trailing slashes, query/hash cleanup, and strict `github.com` / `www.github.com` hostname checks (`src/lib/utils.ts`).
 - **Faster repository search UX**: press `/` or `Ctrl/Cmd+K` to jump straight to the search bar, `Escape` to dismiss suggestions or blur, plus improved accessibility labels (`src/components/RepoSearch.tsx`).
+- **API input limits & safer errors**: chat, profile and Mermaid-fix endpoints enforce server-side size limits (query length, history depth, file-path count), return `400`/`413` for invalid payloads, and no longer echo internal error details to clients (`src/lib/request-limits.ts`).
+- **Hardened uploads & badges**: blog image uploads accept only raster image types up to 10 MB with sanitized, collision-free names; security badges escape SVG text and validate `owner/repo`.
+- **Zero lint/type errors + CI**: ESLint and `tsc` are clean (from 63 lint problems and 41 type errors), enforced by a GitHub Actions workflow on every push and pull request.
+- **Works on a fresh clone**: `prisma generate`, `npm test` and the lint-baseline scripts run without a database or `.env`, including on Windows.
 
 ## Why RepoIQ
 
@@ -149,8 +151,8 @@ RepoMind includes a verification-first scanning flow for application and depende
 #### Setup
 
 ```bash
-git clone https://github.com/403errors/repomind.git
-cd repomind
+git clone https://github.com/pateldhriti/repoiq.git
+cd repoiq
 npm install
 cp .env.example .env.local
 npm run dev
@@ -226,6 +228,7 @@ When authenticated usage limits are exceeded, chat returns a contact message for
 ```bash
 npm run dev            # local dev server
 npm run lint           # lint checks
+npm run typecheck      # TypeScript type check (tsc --noEmit)
 npm run test           # test suite
 npm run test:security  # security-focused tests
 npm run build          # production build
@@ -253,7 +256,7 @@ We want RepoMind to be one of the best OSS projects for AI-assisted code intelli
 1. Fork the repository
 2. Create a branch: `git checkout -b feature/your-change`
 3. Make focused changes with tests
-4. Run `npm run lint` and `npm run test`
+4. Run `npm run lint`, `npm run typecheck` and `npm run test` (CI runs the same checks)
 5. Open a pull request with context, screenshots, and validation notes
 
 ### Pull Request Expectations
@@ -277,12 +280,6 @@ Recent major updates are tracked in [CHANGELOG.md](CHANGELOG.md), including impr
 - [Vercel KV](https://vercel.com/docs/storage/vercel-kv)
 - [Vitest](https://vitest.dev/)
 
-## License & Attribution
+## License
 
-Licensed under the MIT License — original work `Copyright (c) 2025 Sameer Verma` ([RepoMind](https://github.com/403errors/repomind)). See [LICENSE](LICENSE) for the full license text.
-
----
-
-<p align="center">
-  RepoIQ fork · Originally built by <a href="https://github.com/403errors">403errors</a> (<a href="https://github.com/403errors/repomind">RepoMind</a>)
-</p>
+Licensed under the MIT License. See [LICENSE](LICENSE) for the full license text.

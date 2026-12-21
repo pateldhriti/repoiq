@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 
 const ROOT = process.cwd();
 const BASELINE_PATH = path.join(ROOT, "lint-baseline.json");
@@ -20,10 +21,15 @@ Baseline/report format (deterministic ordering):
 */
 
 function runEslintJson() {
-  const result = spawnSync("npx", ["eslint", ".", "-f", "json"], {
+  // Run the local ESLint binary through Node directly. Spawning "npx" fails on Windows
+  // (it is npx.cmd there) and adds startup overhead everywhere else.
+  const require = createRequire(import.meta.url);
+  const eslintPkgPath = require.resolve("eslint/package.json", { paths: [ROOT] });
+  const eslintBin = path.join(path.dirname(eslintPkgPath), "bin", "eslint.js");
+  const result = spawnSync(process.execPath, [eslintBin, ".", "-f", "json"], {
     cwd: ROOT,
     encoding: "utf8",
-    maxBuffer: 20 * 1024 * 1024,
+    maxBuffer: 50 * 1024 * 1024,
   });
 
   if (result.error) {

@@ -10,11 +10,9 @@ import {
   LogOut, 
   ExternalLink,
   ChevronLeft,
-  PlusCircle,
   BarChart2,
   Search
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { signOut } from "next-auth/react";
 

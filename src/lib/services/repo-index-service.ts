@@ -46,46 +46,6 @@ const CORE_FILE_PATTERNS: Array<{ pattern: RegExp; boost: number }> = [
 
 // ─── Semantic Grouping ────────────────────────────────────────────────────────
 
-/**
- * Classifies file paths by semantic domain for better ranking.
- * Used to boost files when queries are domain-specific.
- */
-function getSemanticGroup(path: string): string {
-    const patterns = {
-        api: /\/(api|routes|endpoints|server|handler|middleware)\//i,
-        ui: /\/(components|pages|ui|views|layout|screen)\//i,
-        ml: /\/(gemini|ai|model|ml|inference|llm|ai-client)\//i,
-        config: /\.(config|env|settings|constants|setup)\./i,
-        test: /\.(test|spec)\.tsx?$/i,
-        util: /\/(utils|helpers|lib|services)\//i,
-    };
-
-    for (const [group, pattern] of Object.entries(patterns)) {
-        if (pattern.test(path)) {
-            return group;
-        }
-    }
-    return "other";
-}
-
-/**
- * Extracts context hints from file content (first few lines).
- * Helps identify AI/ML files, database files, etc. at a glance.
- */
-function extractContextHint(content: string): string | undefined {
-    if (!content || content.length === 0) return undefined;
-    
-    const firstLines = content.split('\n').slice(0, 3).join(' ').toLowerCase();
-    const keywords = ["gemini", "openai", "llm", "database", "cache", "api", "webhook", "ai-"];
-    
-    for (const keyword of keywords) {
-        if (firstLines.includes(keyword)) {
-            return keyword;
-        }
-    }
-    return undefined;
-}
-
 // ─── Tokenization ─────────────────────────────────────────────────────────────
 
 export function tokenizeText(input: string): string[] {

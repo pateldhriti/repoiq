@@ -469,7 +469,7 @@ export default function AboutPage() {
               Full Context Beats Fragmented Retrieval
             </h2>
             <p className="text-zinc-400 text-lg mb-6">
-              Standard "chat with your code" tools often rely on RAG-style chunking. RepoMind uses Agentic CAG to pull complete, relevant files so the model sees the real architecture and logic flow.
+              Standard &ldquo;chat with your code&rdquo; tools often rely on RAG-style chunking. RepoMind uses Agentic CAG to pull complete, relevant files so the model sees the real architecture and logic flow.
             </p>
             <ul className="space-y-3 text-sm text-zinc-300">
               <li className="flex items-start gap-3">

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
-import { FileCode, ChevronRight, ArrowLeft, Sparkles, Menu, MessageCircle, Shield, Folder, Github, Users, BookMarked, Trash2, Download, X, Wrench } from "lucide-react";
+import { FileCode, ArrowLeft, Sparkles, MessageCircle, Github, Users, BookMarked, Trash2, Download, X, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 

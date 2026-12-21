@@ -818,59 +818,6 @@ ${isDeepThinking ?
   }
 }
 
-/**
- * Prunes a large file tree by identifying relevant directories first.
- * Uses Gemini 3 Flash in low-thinking mode for rapid classification.
- */
-async function pruneFileTreeHierarchically(question: string, fileTree: string[]): Promise<string[]> {
-  const topLevelPaths = new Set<string>();
-  fileTree.forEach(path => {
-    const parts = path.split('/');
-    if (parts.length > 1) {
-      // Add first two levels for better context
-      topLevelPaths.add(parts.slice(0, 2).join('/'));
-    } else {
-      topLevelPaths.add(parts[0]);
-    }
-  });
-
-  const prompt = `
-    Identify the 5-10 most relevant directories or modules for this query.
-    Query: "${question}"
-    
-    Directories:
-    ${Array.from(topLevelPaths).slice(0, 500).join("\n")}
-    
-    Return JSON: { "directories": ["path/to/dir"] }
-    NO EXPLANATION.
-  `;
-
-  try {
-    const model = getGenAI().getGenerativeModel({
-      model: FILE_SELECTOR_MODEL,
-      generationConfig: getThinkingGenerationConfig(false, "MINIMAL"),
-    });
-
-    const result = await model.generateContent(prompt);
-    const response = result.response.text();
-    const parsed = asObject(extractJson(response));
-    const targetDirs = getStringArray(parsed.directories);
-
-    // Filter file tree to only include files in these directories (plus root files)
-    const pruned = fileTree.filter(path => {
-      // Always include root-level files (configs, READMEs)
-      if (!path.includes('/')) return true;
-      return targetDirs.some(dir => path.startsWith(dir));
-    });
-
-    console.log(`[gemini] Pruned tree from ${fileTree.length} to ${pruned.length} files`);
-    return pruned;
-  } catch (e) {
-    console.warn("Hierarchical pruning failed, using flat list", e);
-    return fileTree.slice(0, 1000);
-  }
-}
-
 // ─── Core Answer Functions ─────────────────────────────────────────────────────
 
 export async function answerWithContext(

@@ -558,7 +558,6 @@ export function buildRepoMindVisualPrompt(params: RepoMindPromptParams): string 
   const { question, context, repoDetails, historyText } = params;
   const route = routeMermaidDiagram(question);
   const output = resolveVisualOutputDecision(question);
-  const unsupportedFallback = detectUnsupportedMermaidFallback(question, route.diagramType);
   const pack = getMermaidTypePromptPack(route.diagramType);
   const jsonSchema = getMermaidJsonSchema(route.diagramType);
   const compactContext = truncateVisualContext(context);

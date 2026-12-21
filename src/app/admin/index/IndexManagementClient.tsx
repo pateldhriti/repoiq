@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { 
-  Database, Hash, Search, ArrowUpRight, Star, Globe, 
-  TrendingUp, Clock, Calendar, BarChart3, RefreshCw,
+  Hash, Search, ArrowUpRight, Star,
+  TrendingUp, RefreshCw,
   CheckCircle2, AlertCircle
 } from "lucide-react";
 import { CatalogRepoEntry, RepoTier } from "@/lib/repo-catalog";

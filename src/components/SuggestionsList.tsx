@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Star, User, Github, Database } from "lucide-react";
 import type { RepoSuggestion } from "@/lib/services/repo-suggestions";
 

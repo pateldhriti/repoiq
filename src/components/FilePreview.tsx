@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Loader2, AlertCircle, ExternalLink, Download, FileText, FileVideo, FileAudio, FileImage as FileImageIcon } from "lucide-react";
+import { X, Loader2, AlertCircle, ExternalLink, Download, FileAudio } from "lucide-react";
 import { FileIcon } from "./FileIcon";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
@@ -239,7 +239,7 @@ export function FilePreview({ isOpen, filePath, repoOwner, repoName, onClose }: 
                                 <div>
                                     <h3 className="text-white text-xl font-medium mb-2">{error}</h3>
                                     <p className="text-zinc-500 max-w-md">
-                                        We couldn't render this file directly. You can try viewing it on GitHub or downloading it.
+                                        We couldn&apos;t render this file directly. You can try viewing it on GitHub or downloading it.
                                     </p>
                                 </div>
                                 <div className="flex gap-3 mt-4">
@@ -262,6 +262,7 @@ export function FilePreview({ isOpen, filePath, repoOwner, repoName, onClose }: 
                             <div className="flex-1 overflow-auto p-4 md:p-6">
                                 {fileType === 'image' && fileInfo?.download_url && (
                                     <div className="flex items-center justify-center h-full min-h-[300px] p-4 bg-zinc-900/50 rounded-lg border border-white/5">
+                                        {/* eslint-disable-next-line @next/next/no-img-element -- previews raw files from arbitrary repositories */}
                                         <img 
                                             src={fileInfo.download_url} 
                                             alt={filePath || ''} 
@@ -312,18 +313,31 @@ export function FilePreview({ isOpen, filePath, repoOwner, repoName, onClose }: 
                                             remarkPlugins={[remarkGfm]}
                                             rehypePlugins={[rehypeRaw, rehypeSanitize]}
                                             components={{
-                                                img: ({ ...props }) => {
-                                                    const src = (props.src as string) || '';
-                                                    const isRelative = !src.startsWith('http') && !src.startsWith('https') && !src.startsWith('data:');
-                                                    
-                                                    if (isRelative && fileInfo?.download_url) {
-                                                        // Resolve relative path by finding the directory of the current file
-                                                        // Example: download_url is '.../docs/readme.md', baseUrl becomes '.../docs'
-                                                        const baseUrl = fileInfo.download_url.split('/').slice(0, -1).join('/');
-                                                        const resolvedSrc = `${baseUrl}/${src.startsWith('./') ? src.substring(2) : src}`;
-                                                        return <img {...props} src={resolvedSrc} className="rounded-lg shadow-md max-w-full my-4" />;
+                                                img: ({ node: _node, ...props }) => {
+                                                    const src = typeof props.src === 'string' ? props.src : '';
+                                                    const isAbsolute = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(src);
+                                                    let resolvedSrc = src;
+
+                                                    if (!isAbsolute && src && fileInfo?.download_url) {
+                                                        // Resolve relative paths (./img.png, ../assets/img.png) against the
+                                                        // markdown file's raw URL, the same way a browser would.
+                                                        try {
+                                                            resolvedSrc = new URL(src, fileInfo.download_url).toString();
+                                                        } catch {
+                                                            resolvedSrc = src;
+                                                        }
                                                     }
-                                                    return <img {...props} className="rounded-lg shadow-md max-w-full my-4" />;
+
+                                                    return (
+                                                        // eslint-disable-next-line @next/next/no-img-element -- arbitrary README image URLs
+                                                        <img
+                                                            {...props}
+                                                            src={resolvedSrc}
+                                                            alt={props.alt ?? ''}
+                                                            loading="lazy"
+                                                            className="rounded-lg shadow-md max-w-full my-4"
+                                                        />
+                                                    );
                                                 }
                                             }}
                                         >

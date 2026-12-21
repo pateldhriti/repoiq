@@ -16,23 +16,34 @@ interface TrustedByMarqueeProps {
 }
 
 export default function TrustedByMarquee({ trendingRepos }: TrustedByMarqueeProps) {
-    const [marqueeRepos, setMarqueeRepos] = useState<RepoData[]>([]);
+    const [fetchedRepos, setFetchedRepos] = useState<RepoData[]>([]);
+    const hasProvidedRepos = Boolean(trendingRepos?.length);
 
     useEffect(() => {
-        if (trendingRepos?.length) {
-            setMarqueeRepos(trendingRepos.slice(0, 20));
-            return;
-        }
+        // Server-provided repos take priority; only fall back to the static catalog without them.
+        if (hasProvidedRepos) return;
 
-        // Fetch the top repositories from our generated JSON
-        fetch("/data/top-repos.json")
-            .then((res) => res.json())
-            .then((data: RepoData[]) => {
-                // We just need the top 20 or so for the marquee
-                setMarqueeRepos(data.slice(0, 20));
+        const controller = new AbortController();
+        fetch("/data/top-repos.json", { signal: controller.signal })
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json() as Promise<RepoData[]>;
             })
-            .catch((err) => console.error("Failed to load top repos", err));
-    }, [trendingRepos]);
+            .then((data) => {
+                // We just need the top 20 or so for the marquee
+                setFetchedRepos(Array.isArray(data) ? data.slice(0, 20) : []);
+            })
+            .catch((err: unknown) => {
+                if (controller.signal.aborted) return;
+                console.error("Failed to load top repos", err);
+            });
+
+        return () => controller.abort();
+    }, [hasProvidedRepos]);
+
+    const marqueeRepos: RepoData[] = hasProvidedRepos && trendingRepos
+        ? trendingRepos.slice(0, 20)
+        : fetchedRepos;
 
     if (marqueeRepos.length === 0) {
         return null; // Don't render anything until we have data

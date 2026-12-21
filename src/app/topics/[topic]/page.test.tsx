@@ -14,6 +14,7 @@ vi.mock("@/lib/repo-catalog", () => ({
 }));
 
 import { generateMetadata } from "./page";
+import { getFirstOgImage, getRobots } from "@/test-utils/metadata";
 
 describe("topic metadata", () => {
     beforeEach(() => {
@@ -33,8 +34,8 @@ describe("topic metadata", () => {
         });
 
         expect(metadata.title).toBe("Best Open Source Security Repositories");
-        expect(metadata.robots?.index).toBe(true);
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/trending-topics.png");
+        expect(getRobots(metadata).index).toBe(true);
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/trending-topics.png");
     });
 
     it("marks non-indexable topics as noindex", async () => {
@@ -45,7 +46,7 @@ describe("topic metadata", () => {
             params: Promise.resolve({ topic: "internal-tools" }),
         });
 
-        expect(metadata.robots?.index).toBe(false);
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/trending-topics.png");
+        expect(getRobots(metadata).index).toBe(false);
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/trending-topics.png");
     });
 });

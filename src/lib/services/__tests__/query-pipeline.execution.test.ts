@@ -130,7 +130,7 @@ describe("executeRepoQuery", () => {
         const fetchFiles = vi.fn().mockResolvedValue([
             { path: "src/core.ts", content: "export const value = 1;" },
         ]);
-        const streamAnswer = vi.fn(async function* () {
+        const streamAnswer = vi.fn(async function* (..._args: unknown[]) {
             yield "No-tool response";
         });
 

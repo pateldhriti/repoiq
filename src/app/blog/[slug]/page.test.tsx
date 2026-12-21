@@ -26,6 +26,7 @@ vi.mock("next/image", () => ({
 }));
 
 import { generateMetadata } from "./page";
+import { getFirstOgImage, getFirstTwitterImageUrl, getRobots, getOpenGraphFields } from "@/test-utils/metadata";
 
 describe("blog post metadata", () => {
     beforeEach(() => {
@@ -55,11 +56,11 @@ describe("blog post metadata", () => {
 
         expect(metadata.title).toBe(post.title);
         expect(metadata.description).toBe(post.excerpt);
-        expect(metadata.openGraph?.type).toBe("article");
-        expect(metadata.openGraph?.publishedTime).toBe(post.publishedAt.toISOString());
-        expect(metadata.openGraph?.modifiedTime).toBe(post.updatedAt.toISOString());
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/blogs.png");
-        expect(metadata.twitter?.images?.[0]).toBe(post.image);
+        expect(getOpenGraphFields(metadata).type).toBe("article");
+        expect(getOpenGraphFields(metadata).publishedTime).toBe(post.publishedAt.toISOString());
+        expect(getOpenGraphFields(metadata).modifiedTime).toBe(post.updatedAt.toISOString());
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/blogs.png");
+        expect(getFirstTwitterImageUrl(metadata)).toBe(post.image);
     });
 
     it("returns noindex metadata for missing posts", async () => {
@@ -70,7 +71,7 @@ describe("blog post metadata", () => {
         });
 
         expect(metadata.title).toBe("Post Not Found");
-        expect(metadata.robots?.index).toBe(false);
-        expect(metadata.openGraph?.images?.[0]?.url).toBe("/og/homepage.png");
+        expect(getRobots(metadata).index).toBe(false);
+        expect(getFirstOgImage(metadata)?.url).toBe("/og/homepage.png");
     });
 });

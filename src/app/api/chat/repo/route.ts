@@ -14,6 +14,15 @@ import type { StreamUpdate } from "@/lib/streaming-types";
 import { prisma } from "@/lib/db";
 import type { ModelPreference } from "@/lib/ai-client";
 import { normalizeModelPreference, resolveVisualModelPreference } from "@/lib/visual-intent";
+import type { GitHubProfile } from "@/lib/github";
+import {
+    BadRequestError,
+    normalizeChatQuery,
+    readJsonObject,
+    requestErrorResponse,
+    sanitizeChatHistory,
+    sanitizeFilePaths,
+} from "@/lib/request-limits";
 
 function getErrorMessage(error: unknown, fallback: string): string {
     return error instanceof Error ? error.message : fallback;
@@ -42,9 +51,11 @@ export async function POST(req: NextRequest) {
         const shouldSetAnonCookie = !userId && !validAnonCookie;
         const anonCookieIdToSet = shouldSetAnonCookie ? getAnonymousCookieIdFromActorId(actorId) : null;
 
-        const body = await req.json();
-        const { query, repoDetails, filePaths, fileShas, history, profileData, modelPreference, runId } = body;
-        const normalizedQuery = typeof query === "string" ? query : "";
+        const body = await readJsonObject(req);
+        const { query, repoDetails, fileShas, profileData, modelPreference, runId } = body;
+        const normalizedQuery = normalizeChatQuery(query);
+        const history = sanitizeChatHistory(body.history);
+        const filePaths = sanitizeFilePaths(body.filePaths) ?? [];
         const requestedModelPreference = normalizeModelPreference(modelPreference) as ModelPreference;
         const visualRouting = resolveVisualModelPreference(requestedModelPreference, normalizedQuery, Boolean(userId));
         const effectiveModelPreference = visualRouting.effectiveModelPreference;
@@ -83,8 +94,12 @@ export async function POST(req: NextRequest) {
                 .flatMap(([path, sha]) => (typeof sha === "string" && sha.length > 0 ? [[path, sha]] : []));
             normalizedFileShas = Object.fromEntries(normalizedEntries);
         }
-        const owner = typeof repoDetails?.owner === "string" ? repoDetails.owner : undefined;
-        const repo = typeof repoDetails?.repo === "string" ? repoDetails.repo : undefined;
+        const repoDetailsInput = (repoDetails ?? {}) as { owner?: unknown; repo?: unknown };
+        const owner = typeof repoDetailsInput.owner === "string" ? repoDetailsInput.owner.trim() : "";
+        const repo = typeof repoDetailsInput.repo === "string" ? repoDetailsInput.repo.trim() : "";
+        if (!owner || !repo) {
+            throw new BadRequestError("repoDetails.owner and repoDetails.repo are required.");
+        }
         const queryPreview = normalizedQuery ? normalizedQuery.slice(0, 160) : undefined;
 
         const safeRunId = typeof runId === "string" && runId.trim() ? runId.trim() : null;
@@ -132,13 +147,13 @@ export async function POST(req: NextRequest) {
 
                     const generator = generateAnswerStream(
                         normalizedQuery,
-                        repoDetails,
+                        { owner, repo },
                         filePaths,
                         normalizedFileShas,
                         audience,
                         actorId,
                         history,
-                        profileData,
+                        profileData as GitHubProfile | undefined,
                         effectiveModelPreference,
                         disableToolCalls
                     );
@@ -227,13 +242,14 @@ export async function POST(req: NextRequest) {
         }
         return response;
     } catch (error: unknown) {
+        const clientError = requestErrorResponse(error);
+        if (clientError) return clientError;
+
         console.error("Repo chat API route error:", {
             path: req.nextUrl.pathname,
             error,
         });
-        return new Response(
-            JSON.stringify({ error: getErrorMessage(error, "An unexpected error occurred.") }),
-            { status: 500 }
-        );
+        // Do not echo internal error details (DB/provider messages) back to the client.
+        return Response.json({ error: "An unexpected error occurred." }, { status: 500 });
     }
 }

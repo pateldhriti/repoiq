@@ -74,4 +74,44 @@ describe("POST /api/fix-mermaid", () => {
         expect(body).toEqual({ error: "Missing code parameter" });
         expect(fixMermaidSyntaxMock).not.toHaveBeenCalled();
     });
+
+    it("rejects oversized diagrams without calling the model", async () => {
+        const request = new NextRequest("http://localhost/api/fix-mermaid", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ code: "flowchart TD\n" + "A-->B\n".repeat(5_000) }),
+        });
+
+        const response = await POST(request);
+
+        expect(response.status).toBe(413);
+        expect(fixMermaidSyntaxMock).not.toHaveBeenCalled();
+    });
+
+    it("returns 400 for malformed JSON", async () => {
+        const request = new NextRequest("http://localhost/api/fix-mermaid", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: "{",
+        });
+
+        const response = await POST(request);
+
+        expect(response.status).toBe(400);
+        expect(fixMermaidSyntaxMock).not.toHaveBeenCalled();
+    });
+
+    it("hides provider error details from the client", async () => {
+        fixMermaidSyntaxMock.mockRejectedValue(new Error("API key invalid: sk-live-123"));
+        const request = new NextRequest("http://localhost/api/fix-mermaid", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ code: "flowchart TD\nA-->B" }),
+        });
+
+        const response = await POST(request);
+
+        expect(response.status).toBe(500);
+        expect(await response.json()).toEqual({ error: "Internal server error" });
+    });
 });

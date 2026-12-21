@@ -14,6 +14,12 @@ import type { StreamUpdate } from "@/lib/streaming-types";
 import { prisma } from "@/lib/db";
 import type { ModelPreference } from "@/lib/ai-client";
 import { normalizeModelPreference, resolveVisualModelPreference } from "@/lib/visual-intent";
+import {
+    normalizeChatQuery,
+    readJsonObject,
+    requestErrorResponse,
+    sanitizeChatHistory,
+} from "@/lib/request-limits";
 
 function getErrorMessage(error: unknown, fallback: string): string {
     return error instanceof Error ? error.message : fallback;
@@ -42,9 +48,11 @@ export async function POST(req: NextRequest) {
         const shouldSetAnonCookie = !userId && !validAnonCookie;
         const anonCookieIdToSet = shouldSetAnonCookie ? getAnonymousCookieIdFromActorId(actorId) : null;
 
-        const body = await req.json();
-        const { query, profileContext, modelPreference, history, crossRepoEnabled, runId } = body;
-        const normalizedQuery = typeof query === "string" ? query : "";
+        const body = await readJsonObject(req);
+        const { query, modelPreference, crossRepoEnabled, runId } = body;
+        const profileContext = (body.profileContext ?? {}) as Parameters<typeof processProfileQueryStream>[1];
+        const normalizedQuery = normalizeChatQuery(query);
+        const history = sanitizeChatHistory(body.history);
         const requestedModelPreference = normalizeModelPreference(modelPreference) as ModelPreference;
         const visualRouting = resolveVisualModelPreference(requestedModelPreference, normalizedQuery, Boolean(userId));
         const effectiveModelPreference = visualRouting.effectiveModelPreference;
@@ -86,7 +94,7 @@ export async function POST(req: NextRequest) {
             await trackEvent(actorId, "query", { country, device, userAgent });
         }
 
-        const username = typeof profileContext?.username === "string" ? profileContext.username : undefined;
+        const username = typeof profileContext.username === "string" ? profileContext.username : undefined;
         const queryPreview = normalizedQuery ? normalizedQuery.slice(0, 160) : undefined;
 
         const safeRunId = typeof runId === "string" && runId.trim() ? runId.trim() : null;
@@ -136,7 +144,7 @@ export async function POST(req: NextRequest) {
                         cacheAudience: audience,
                         cacheActorId: actorId,
                         crossRepoEnabled: Boolean(crossRepoEnabled),
-                        history: Array.isArray(history) ? history : [],
+                        history,
                         disableToolCalls,
                     });
                     for await (const chunk of generator) {
@@ -221,13 +229,14 @@ export async function POST(req: NextRequest) {
         }
         return response;
     } catch (error: unknown) {
+        const clientError = requestErrorResponse(error);
+        if (clientError) return clientError;
+
         console.error("Profile chat API route error:", {
             path: req.nextUrl.pathname,
             error,
         });
-        return new Response(
-            JSON.stringify({ error: getErrorMessage(error, "An unexpected error occurred.") }),
-            { status: 500 }
-        );
+        // Do not echo internal error details (DB/provider messages) back to the client.
+        return Response.json({ error: "An unexpected error occurred." }, { status: 500 });
     }
 }

@@ -59,6 +59,13 @@ Track recent scans, your repositories, and starred repositories after signing in
 | **My repositories** | **Starred repositories** |
 | ![My repositories](public/assets/dashboard_my_repos.png) | ![Starred repositories](public/assets/dashboard_starred_repos.png) |
 
+### Accessible by keyboard and screen reader
+
+- Every pop-up closes with `Escape` and is announced as a dialog
+- The file tree, full-screen diagrams and blog image picker work with `Enter` and `Space`
+- Chat conversations can be focused and scrolled from the keyboard
+- Form fields have proper labels
+
 ![Core capabilities](public/assets/repomind_capabilities.png)
 
 ## How It Works
@@ -177,7 +184,7 @@ Model defaults:
 ```bash
 npm run dev            # local dev server
 npm run build          # production build
-npm run lint           # lint checks
+npm run lint           # lint checks (including accessibility rules)
 npm run typecheck      # TypeScript type check (tsc --noEmit)
 npm run test           # test suite
 npm run test:security  # security-focused tests
@@ -291,6 +298,7 @@ Contributions of all sizes are welcome.
 - Add or update tests when behavior changes
 - Update docs for user-visible changes
 - Include before/after screenshots for UI work
+- Keep UI keyboard-accessible: `npm run lint` enforces the [`jsx-a11y`](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y) recommended rules, and CI fails on any warning
 
 ## Tech Stack
 
@@ -300,6 +308,10 @@ Contributions of all sizes are welcome.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history. Recent highlights:
 
+- **Rate limiting**: per-minute limits on the chat and diagram-fix APIs, with `429` and `Retry-After` when exceeded
+- **Accessibility**: keyboard support, dialog semantics and labeled form fields, enforced by lint in CI
+- **RepoIQ branding**: app text, page metadata, share cards, emails and badges now use the RepoIQ name
+- **More tests**: profile chat validation, access rules and run tracking
 - **Security hardening**: server-side API input limits, safer error messages, validated blog uploads, escaped badge SVGs
 - **Reliability**: clean lint and type checks, CI on every push and pull request, and setup that works on a fresh clone (including Windows)
 - **Better input handling**: SSH clone URLs, `.git` suffixes and stricter `github.com` checks in search

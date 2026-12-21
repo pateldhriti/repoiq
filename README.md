@@ -6,59 +6,71 @@
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js" /></a>
   <a href="https://ai.google.dev/"><img src="https://img.shields.io/badge/Gemini-3.8_Flash-blue" alt="Gemini" /></a>
+  <a href="https://github.com/pateldhriti/repoiq/actions/workflows/ci.yml"><img src="https://github.com/pateldhriti/repoiq/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
-RepoIQ is an AI-powered platform for understanding public GitHub repositories and developer profiles with **Agentic CAG**. It combines deep code reasoning, architecture visualization, and security scanning into a fast, browser-first experience.
+RepoIQ helps you understand public GitHub repositories and developer profiles. Paste a repo or a username, then ask questions about architecture, code, or security. It combines deep code reasoning, architecture diagrams, and security scanning in one fast, browser-based app.
 
-## What's New in RepoIQ
+![RepoIQ landing page](public/assets/landing_page.png)
 
-- **Rebranded interface & metadata** to RepoIQ (`package.json`, web manifest, layout metadata, homepage, and footer).
-- **Hardened GitHub input parsing**: supports SSH clone URLs (`git@github.com:owner/repo.git`), `.git` suffixes, trailing slashes, query/hash cleanup, and strict `github.com` / `www.github.com` hostname checks (`src/lib/utils.ts`).
-- **Faster repository search UX**: press `/` or `Ctrl/Cmd+K` to jump straight to the search bar, `Escape` to dismiss suggestions or blur, plus improved accessibility labels (`src/components/RepoSearch.tsx`).
-- **API input limits & safer errors**: chat, profile and Mermaid-fix endpoints enforce server-side size limits (query length, history depth, file-path count), return `400`/`413` for invalid payloads, and no longer echo internal error details to clients (`src/lib/request-limits.ts`).
-- **Hardened uploads & badges**: blog image uploads accept only raster image types up to 10 MB with sanitized, collision-free names; security badges escape SVG text and validate `owner/repo`.
-- **Zero lint/type errors + CI**: ESLint and `tsc` are clean (from 63 lint problems and 41 type errors), enforced by a GitHub Actions workflow on every push and pull request.
-- **Works on a fresh clone**: `prisma generate`, `npm test` and the lint-baseline scripts run without a database or `.env`, including on Windows.
+## Contents
 
-## Why RepoIQ
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Usage Limits & Behavior](#usage-limits--behavior)
+- [Contributing](#contributing)
+- [Tech Stack](#tech-stack)
+- [Changelog](#changelog)
+- [License](#license)
 
-- **Zero setup for public repos**: paste a repo or profile and start immediately.
-- **Context-aware analysis**: selects full, relevant files instead of fragmented vector chunks.
-- **Visual understanding**: generates architecture maps and flow diagrams for faster onboarding.
-- **Security scanning built in**: quick/deep scans with verification-focused reporting.
-- **Live step feedback**: chat shows real-time processing stages (selecting files, reading files, preparing answer).
-- **Contributor-friendly codebase**: clear TypeScript services, tests, and modular features.
+## Features
 
-## Product Highlights
+### Ask questions about any public repo
 
-### Landing Experience
+- **Zero setup**: paste `owner/repo`, a GitHub URL (HTTPS or SSH), or a username and start right away.
+- **Context-aware answers**: RepoIQ loads complete, relevant files instead of fragmented vector chunks.
+- **Live progress**: chat streams what it is doing (selecting files, reading files, preparing the answer).
+- **Fast search**: press `/` or `Ctrl/Cmd+K` to jump to the search bar; trending repositories and autocomplete are on the landing page.
 
-- **Trending Repositories**: Discover popular and highly-active public repositories directly from the landing page.
-- **Real-Time Global Search**: Instant, optimized repository search with auto-complete suggestions for seamless navigation.
+![Repo profile](public/assets/repo_profile.png)
 
-![RepoMind Landing Page](public/assets/landing_page.png)
+### Visualize architecture
 
-### Repo Profile Intelligence
+Generate architecture maps and flow diagrams to get up to speed on an unfamiliar codebase.
 
-![Repo Profile Example](public/assets/repo_profile.png)
+![Architecture example](public/assets/architecture_example.png)
 
-### Core Capabilities
+### Scan for security issues
 
-![RepoMind Capabilities](public/assets/repomind_capabilities.png)
+- **Quick scan** for fast triage, **deep scan** for broader coverage
+- **Live dependency checks** against the [OSV.dev](https://osv.dev) vulnerability database
+- **Verification first**: only findings that pass verification appear in the report
+- Suggested fixes inside the repo chat
 
-## Agentic CAG Architecture
+![Security report](public/assets/security_report.png)
 
-RepoMind uses **Agentic Context-Augmented Generation (CAG)**. Instead of relying only on embeddings, it prunes and loads coherent source context to answer architecture and implementation questions reliably.
+### Personal dashboard
+
+Track recent scans, your repositories, and starred repositories after signing in with GitHub.
+
+| Overview | Recent scans |
+| --- | --- |
+| ![Dashboard overview](public/assets/dashboard_overview.png) | ![Recent scans](public/assets/dashboard_recent_scans.png) |
+| **My repositories** | **Starred repositories** |
+| ![My repositories](public/assets/dashboard_my_repos.png) | ![Starred repositories](public/assets/dashboard_starred_repos.png) |
+
+![Core capabilities](public/assets/repomind_capabilities.png)
+
+## How It Works
+
+RepoIQ uses **Agentic Context-Augmented Generation (CAG)**. Instead of relying only on embeddings, it picks and loads whole, coherent source files so the model sees the real structure and logic of the code.
 
 ![CAG vs RAG](public/assets/cag_vs_rag.gif)
 
-![Architecture Example](public/assets/architecture_example.png)
-
-## Architecture Flowcharts
-
-These diagrams provide a quick mental model of how RepoMind processes queries, optimizes performance, and validates security findings.
-
-### 1) Query + Context Pipeline
+<details>
+<summary><strong>Query and context pipeline</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -72,7 +84,10 @@ flowchart TD
     H --> I[Streaming response with text-only live steps]
 ```
 
-### 2) Caching + Retrieval Strategy
+</details>
+
+<details>
+<summary><strong>Caching and retrieval</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -91,7 +106,10 @@ flowchart TD
     J --> L[Cache query answer - 24h]
 ```
 
-### 3) Security Scan + Verification Flow
+</details>
+
+<details>
+<summary><strong>Security scan and verification</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -109,177 +127,176 @@ flowchart TD
     I -->|No| K[Hide as rejected/inconclusive]
 ```
 
-## Security Scanning
-
-RepoMind includes a verification-first scanning flow for application and dependency risks.
-
-- Quick scan for fast triage
-- Deep scan for broader coverage
-- **Real-time dependency checks**: Integrated with [OSV.dev API](https://osv.dev) for latest CVE data
-- Verified-first reporting pipeline
-- Actionable fixes inside repo chat flow
-
-![Security Report](public/assets/security_report.png)
-
-## Dashboard Experience
-
-![Dashboard Overview](public/assets/dashboard_overview.png)
-
-![Recent Scans](public/assets/dashboard_recent_scans.png)
-
-![My Repositories](public/assets/dashboard_my_repos.png)
-
-![Starred Repositories](public/assets/dashboard_starred_repos.png)
+</details>
 
 ## Getting Started
 
-### Use Hosted App
+### Prerequisites
 
-1. Open [repomind.in](https://repomind.in)
-2. Enter `owner/repo` or a GitHub username
-3. Ask architecture, code, or security questions
+- Node.js **20.9 or newer** and npm
+- A [GitHub token](https://github.com/settings/tokens) and a [Gemini API key](https://ai.google.dev/)
+- A PostgreSQL database (for example [Neon](https://neon.tech/)) and a Vercel KV / Upstash Redis store
+- A GitHub OAuth app, for sign-in
 
-### Run Locally
-
-#### Prerequisites
-
-- Node.js 18+
-- npm
-- GitHub token
-- Gemini API key
-
-#### Setup
+### Setup
 
 ```bash
 git clone https://github.com/pateldhriti/repoiq.git
 cd repoiq
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # then fill in the values (see below)
+npm run prisma:migrate       # create the database tables
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Model Environment Variables
+> Tests, linting and the type check don't need a database or `.env` file, so you can run them right after `npm install`.
 
-Repo chat now uses separate models for file selection and answer generation:
+### Environment variables
 
-- `GEMINI_FILE_SELECTOR_MODEL` (default: `gemini-3.5-flash-lite`)
-- `GEMINI_LITE_MODEL` (default: `gemini-3.5-flash-lite`)
-- `GEMINI_THINKING_MODEL` (default: `gemini-3.8-flash`)
+All variables are listed in [`.env.example`](.env.example).
 
-### Realtime Chat Feedback
+| Group | Variables | Used for |
+| --- | --- | --- |
+| App | `NEXT_PUBLIC_APP_URL` | Public URL of the app |
+| GitHub | `GITHUB_TOKEN` | GitHub API access (higher rate limits) |
+| Gemini | `GEMINI_API_KEY`, `GEMINI_FILE_SELECTOR_MODEL`, `GEMINI_LITE_MODEL`, `GEMINI_THINKING_MODEL` | AI models (see defaults below) |
+| Cache & storage | `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_REST_API_READ_ONLY_TOKEN`, `KV_URL`, `REDIS_URL`, `BLOB_READ_WRITE_TOKEN` | Caching, analytics, blog image uploads |
+| Auth | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_SECRET`, `ADMIN_GITHUB_USERNAME` | GitHub sign-in and admin access |
+| Database | `DATABASE_URL`, `DIRECT_URL` | PostgreSQL (pooled and direct connections) |
+| Email | `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_WEBHOOK_SECRET`, `EMAIL_RETRY_JOB_SECRET` | Transactional email |
+| Cron (optional) | `CRON_SECRET` | Authorizes scheduled jobs |
 
-Both repo chat and profile chat stream backend activity as live text status updates (no progress bar), including:
+Model defaults:
 
-- Selecting files
-- Reading repository context
-- Preparing answer
-- Tool activity (for example: fetching commits, fetching repos by age, Google search usage)
+- `GEMINI_FILE_SELECTOR_MODEL`: `gemini-3.5-flash-lite`
+- `GEMINI_LITE_MODEL`: `gemini-3.5-flash-lite`
+- `GEMINI_THINKING_MODEL`: `gemini-3.8-flash`
 
-### Repo Chat Commit Tooling
-
-- `fetch_recent_commits` is available in **both Lite and Thinking** modes.
-- When commit context is needed, repo chat fetches up to **latest 10 commits** for the current repository.
-- Assistant messages can include:
-  - `Commits checked: just now` or `cached N min ago`
-  - `Tools used: ...`
-
-### Profile Chat Tooling
-
-- Profile chat supports anonymous and logged-in usage.
-- Profile context preloads **latest 20 commits across repos**, cached for **15 minutes**.
-- If a repo is explicitly asked for, tooling can fetch **latest 10 commits for that repo**.
-- `fetch_repos_by_age` supports:
-  - `oldest` (10 repos)
-  - `newest` (10 repos)
-  - `journey` (up to 20 repos, evenly spaced over repo age timeline)
-- Cross-repo context is available via a chat-input toggle for logged-in users.
-
-### Auth Tiers, Limits, and Budgets
-
-- Anonymous users:
-  - Can use Lite mode in repo/profile chat
-  - Cannot use Thinking mode
-  - Cannot enable cross-repo profile context
-  - Tool budget: **10/day per scope** (`repo`, `profile`)
-  - File-cache write budget: **10MB/day**
-  - File cache TTL: **30 minutes**
-  - Max cacheable file size: **128KB**, except files used in two consecutive anonymous queries (can be cached up to 2MB)
-- Logged-in users:
-  - Can use Lite + Thinking
-  - Can enable cross-repo profile context
-  - Tool budget: **30/day per scope** (`repo`, `profile`)
-  - File-cache write budget: **20MB/day**
-  - File cache TTL: **1 hour**
-
-When anonymous usage limits are exceeded, UI prompts login with context-specific benefits.  
-When authenticated usage limits are exceeded, chat returns a contact message for extended limits.
-
-### Cache Isolation Rules
-
-- Public repo file cache is shared by repository namespace.
-- Private repo file cache is actor-scoped (non-shared).
-- Query-to-selected-files cache TTL: **24h**
-- Query answer cache TTL: **24h**
-
-### Developer Commands
+### Commands
 
 ```bash
 npm run dev            # local dev server
+npm run build          # production build
 npm run lint           # lint checks
 npm run typecheck      # TypeScript type check (tsc --noEmit)
 npm run test           # test suite
 npm run test:security  # security-focused tests
-npm run build          # production build
 ```
+
+## Project Structure
+
+```text
+src/
+├── app/            # Next.js App Router pages, layouts and API routes (app/api/*)
+├── components/     # React UI components (chat, dashboard, admin, ...)
+├── lib/            # Core logic: GitHub client, Gemini, caching, security scanner, prompts
+│   └── services/   # Domain services: query pipeline, scans, reports, blog, history
+├── test-utils/     # Shared test helpers
+└── types/          # Type declarations
+prisma/             # Database schema and migrations
+scripts/            # Maintenance scripts (catalog refresh, lint baseline, data tools)
+public/             # Static assets, PWA files and the repository catalog
+```
+
+## Usage Limits & Behavior
+
+<details>
+<summary><strong>Sign-in tiers and budgets</strong></summary>
+
+| | Anonymous | Signed in |
+| --- | --- | --- |
+| Lite mode | ✅ | ✅ |
+| Thinking mode | ❌ | ✅ |
+| Cross-repo profile context | ❌ | ✅ |
+| Tool budget (per day, per scope: `repo`, `profile`) | 10 | 30 |
+| File-cache write budget (per day) | 10 MB | 20 MB |
+| File cache TTL | 30 minutes | 1 hour |
+
+- Anonymous users can cache files up to **128 KB**, or up to **2 MB** for files used in two consecutive queries.
+- When anonymous limits are reached, the UI suggests signing in. When signed-in limits are reached, chat shows a contact message for extended limits.
+
+</details>
+
+<details>
+<summary><strong>Chat tools</strong></summary>
+
+**Repo chat**
+
+- `fetch_recent_commits` works in both Lite and Thinking modes and fetches up to the **latest 10 commits**.
+- Answers can show `Commits checked: just now` / `cached N min ago` and `Tools used: ...`.
+
+**Profile chat**
+
+- Works for anonymous and signed-in users.
+- Preloads the **latest 20 commits across repos**, cached for **15 minutes**; can fetch the **latest 10 commits** of a specific repo when asked.
+- `fetch_repos_by_age` supports `oldest` (10 repos), `newest` (10 repos) and `journey` (up to 20 repos spread across the profile's history).
+- Signed-in users can turn on cross-repo context from the chat input.
+
+Both chats stream live status updates such as selecting files, reading repository context, preparing the answer, and tool activity.
+
+</details>
+
+<details>
+<summary><strong>Caching rules</strong></summary>
+
+- Public repo file cache is shared per repository.
+- Private repo file cache is scoped to the user (not shared).
+- Query → selected-files cache: **24 hours**
+- Query answer cache: **24 hours**
+
+</details>
+
+<details>
+<summary><strong>API request limits</strong></summary>
+
+The chat and diagram-fix APIs enforce limits on the server and return `400` for malformed requests and `413` for oversized ones:
+
+- Chat query: up to 32,000 characters
+- Chat history: the last 10 messages, up to 16,000 characters each
+- Mermaid diagram fix: up to 20,000 characters
+
+Limits are defined in [`src/lib/request-limits.ts`](src/lib/request-limits.ts).
+
+</details>
 
 ## Contributing
 
-We want RepoMind to be one of the best OSS projects for AI-assisted code intelligence. Contributions of all sizes are welcome.
+Contributions of all sizes are welcome.
 
-### Why contribute
+**High-impact areas**
 
-- Work on practical agentic AI for real repositories
-- Improve developer tooling used by public users
-- Ship visible features quickly with direct product impact
+- **Query pipeline and reasoning quality**: file selection, prompting, response quality
+- **Security scanner and verification**: detection accuracy, fewer false positives
+- **Dashboard and DevTools UX**: discoverability, workflows, performance
+- **Docs, tests and reliability**: onboarding and contributor confidence
 
-### High-Impact Areas
-
-- **Query pipeline and reasoning quality**: improve file selection, prompting, and response quality
-- **Security scanner and verification**: improve detection accuracy and reduction of false positives
-- **Dashboard and DevTools UX**: improve discoverability, workflows, and performance
-- **Docs, tests, and reliability**: strengthen onboarding and confidence for contributors
-
-### Contribution Workflow
+**Workflow**
 
 1. Fork the repository
 2. Create a branch: `git checkout -b feature/your-change`
 3. Make focused changes with tests
 4. Run `npm run lint`, `npm run typecheck` and `npm run test` (CI runs the same checks)
-5. Open a pull request with context, screenshots, and validation notes
+5. Open a pull request with context, screenshots and validation notes
 
-### Pull Request Expectations
+**Pull request expectations**
 
-- Keep scope clear and reviewable
+- Keep the scope clear and reviewable
 - Add or update tests when behavior changes
-- Update docs when introducing user-visible changes
+- Update docs for user-visible changes
 - Include before/after screenshots for UI work
-
-## Changelog
-
-Recent major updates are tracked in [CHANGELOG.md](CHANGELOG.md), including improvements through **v1.3.6 (2026-02-23)**.
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org/)
-- [React](https://react.dev/)
-- [Gemini](https://ai.google.dev/)
-- [OSV (Open Source Vulnerabilities)](https://osv.dev/)
-- [Prisma](https://www.prisma.io/)
-- [Vercel KV](https://vercel.com/docs/storage/vercel-kv)
-- [Vitest](https://vitest.dev/)
+[Next.js](https://nextjs.org/) · [React](https://react.dev/) · [Gemini](https://ai.google.dev/) · [Prisma](https://www.prisma.io/) · [PostgreSQL](https://www.postgresql.org/) · [Vercel KV](https://vercel.com/docs/storage/vercel-kv) · [OSV](https://osv.dev/) · [Vitest](https://vitest.dev/)
 
-## License
+## Changelog
 
-Licensed under the MIT License. See [LICENSE](LICENSE) for the full license text.
+See [CHANGELOG.md](CHANGELOG.md) for the full history. Recent highlights:
+
+- **Security hardening**: server-side API input limits, safer error messages, validated blog uploads, escaped badge SVGs
+- **Reliability**: clean lint and type checks, CI on every push and pull request, and setup that works on a fresh clone (including Windows)
+- **Better input handling**: SSH clone URLs, `.git` suffixes and stricter `github.com` checks in search
+- **Faster search**: `/` and `Ctrl/Cmd+K` shortcuts with improved accessibility labels
+

@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = createSeoMetadata({
   title: "Repository Analysis, AI Code Review, and Security Scanning Solutions",
   description:
-    "Explore RepoMind solutions for GitHub repository analysis, AI code review, and security scanning with context-aware workflows and action-ready outputs.",
+    "Explore RepoIQ solutions for GitHub repository analysis, AI code review, and security scanning with context-aware workflows and action-ready outputs.",
   canonical: "/solutions",
   keywords: [
     "repository analysis solutions",
@@ -24,7 +24,7 @@ export const metadata: Metadata = createSeoMetadata({
     "repomind solutions",
   ],
   ogImage: buildOgImageUrl("marketing", { variant: "solutions" }),
-  ogTitle: "RepoMind Solutions for Repository Analysis and Security",
+  ogTitle: "RepoIQ Solutions for Repository Analysis and Security",
   ogDescription:
     "Choose the right workflow for architecture understanding, review quality, and context-aware security prioritization.",
 });
@@ -51,14 +51,14 @@ const solutionCards = [
 ];
 
 const compareLinks = [
-  { name: "Static Analysis vs RepoMind", href: "/static-analysis-vs-repomind" },
-  { name: "RepoMind vs SonarQube", href: "/repomind-vs-sonarqube" },
-  { name: "RepoMind vs Snyk", href: "/repomind-vs-snyk" },
+  { name: "Static Analysis vs RepoIQ", href: "/static-analysis-vs-repomind" },
+  { name: "RepoIQ vs SonarQube", href: "/repomind-vs-sonarqube" },
+  { name: "RepoIQ vs Snyk", href: "/repomind-vs-snyk" },
 ];
 
 const faqItems = [
   {
-    question: "What is the best RepoMind solution to start with?",
+    question: "What is the best RepoIQ solution to start with?",
     answer:
       "Most teams start with GitHub Repository Analysis to build architectural context, then branch into AI Code Review or Security Scanner depending on immediate priorities.",
   },
@@ -95,13 +95,13 @@ const breadcrumbSchema = buildBreadcrumbStructuredData([
 ]);
 
 const itemListSchema = buildItemListStructuredData({
-  name: "RepoMind Solution Workflows",
+  name: "RepoIQ Solution Workflows",
   items: solutionCards.map((card) => ({ name: card.title, path: card.href })),
 });
 
 const faqSchema = buildFaqStructuredData(faqItems);
 const softwareSchema = buildSoftwareApplicationStructuredData({
-  name: "RepoMind Solutions",
+  name: "RepoIQ Solutions",
   description:
     "Integrated workflows for repository analysis, AI code review, and security scanning with context-aware prioritization.",
   path: "/solutions",
@@ -133,7 +133,7 @@ export default function SolutionsPage() {
             Solutions for Repository Analysis, AI Code Review, and Security Scanning
           </h1>
           <p className="text-zinc-300 text-lg leading-relaxed max-w-4xl mb-5">
-            RepoMind gives engineering teams a practical way to move from repository uncertainty to
+            RepoIQ gives engineering teams a practical way to move from repository uncertainty to
             informed execution. Instead of switching between disconnected tools, teams can use one
             context-aware workflow family to understand architecture, review implementation, and
             prioritize security remediation.
@@ -147,7 +147,7 @@ export default function SolutionsPage() {
         <section className="mb-12">
           <SeoVisual
             variant="hero-flow"
-            ariaLabel="RepoMind solutions workflow from repository input to analysis and action"
+            ariaLabel="RepoIQ solutions workflow from repository input to analysis and action"
             sizeMode="wide"
             animate
             priority="high"

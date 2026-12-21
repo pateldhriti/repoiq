@@ -3,11 +3,11 @@ import { buildOgImageUrl, createSeoMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Terms of Service",
-  description: "Terms of service for using RepoMind responsibly and in compliance with applicable laws and platform policies.",
+  description: "Terms of service for using RepoIQ responsibly and in compliance with applicable laws and platform policies.",
   canonical: "/terms",
   ogImage: buildOgImageUrl("marketing", { variant: "terms" }),
   ogTitle: "Terms of Service",
-  ogDescription: "Terms of service for using RepoMind responsibly and in compliance with applicable laws and platform policies.",
+  ogDescription: "Terms of service for using RepoIQ responsibly and in compliance with applicable laws and platform policies.",
 });
 
 export default function TermsPage() {
@@ -16,7 +16,7 @@ export default function TermsPage() {
       <div className="mx-auto max-w-4xl">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Terms of Service</h1>
         <p className="text-zinc-300 leading-relaxed mb-4">
-          By using RepoMind, you agree to use the service responsibly and in compliance with applicable laws and platform policies.
+          By using RepoIQ, you agree to use the service responsibly and in compliance with applicable laws and platform policies.
         </p>
         <p className="text-zinc-400 leading-relaxed mb-4">
           We may update features, limits, and policies over time to improve quality and security.

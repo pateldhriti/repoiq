@@ -21,7 +21,7 @@ export default function BlogEditor({ initialPost }: BlogEditorProps) {
     content: "",
     category: "Engineering",
     image: "/assets/landing_page.png",
-    author: "RepoMind Engineering",
+    author: "RepoIQ Engineering",
     published: false,
     keywords: "",
     ...initialPost

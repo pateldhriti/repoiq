@@ -5,8 +5,8 @@ describe("resolveOgCardSpec", () => {
     it("falls back to the home marketing card for unknown types", () => {
         const spec = resolveOgCardSpec(new URLSearchParams("type=unknown"), "https://repomind.in");
 
-        expect(spec.eyebrow).toBe("RepoMind");
-        expect(spec.title).toBe("AI-Powered Code Intelligence | RepoMind");
+        expect(spec.eyebrow).toBe("RepoIQ");
+        expect(spec.title).toBe("AI-Powered Code Intelligence | RepoIQ");
         expect(spec.asset).toBe("https://repomind.in/assets/landing_page.png");
         expect(spec.chips).toEqual(["Chat", "Analyze", "Secure"]);
     });
@@ -53,7 +53,7 @@ describe("resolveOgCardSpec", () => {
             "https://repomind.in",
         );
 
-        expect(spec.eyebrow).toBe("RepoMind Security Report");
+        expect(spec.eyebrow).toBe("RepoIQ Security Report");
         expect(spec.title).toBe("acme/widget");
         expect(spec.description).toContain("Review 2 critical, 1 high, 0 medium, 4 low findings");
         expect(spec.description).toContain("Security Health Score 72/100 (B)");
@@ -65,16 +65,16 @@ describe("resolveOgCardSpec", () => {
     it("builds blog cards with article context", () => {
         const spec = resolveOgCardSpec(
             new URLSearchParams(
-                "type=blog&title=The%20Future%20of%20RepoMind&description=Engineering%20notes%20for%20high-context%20analysis.&category=Insights&author=RepoMind&readTime=5%20min%20read",
+                "type=blog&title=The%20Future%20of%20RepoIQ&description=Engineering%20notes%20for%20high-context%20analysis.&category=Insights&author=RepoIQ&readTime=5%20min%20read",
             ),
             "https://repomind.in",
         );
 
         expect(spec.eyebrow).toBe("Blog");
-        expect(spec.title).toBe("The Future of RepoMind");
+        expect(spec.title).toBe("The Future of RepoIQ");
         expect(spec.description).toContain("Engineering notes");
         expect(spec.chips[0]).toBe("Insights");
-        expect(spec.chips[1]).toBe("RepoMind");
+        expect(spec.chips[1]).toBe("RepoIQ");
         expect(spec.chips[2]).toBe("5 min read");
     });
 

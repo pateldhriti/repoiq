@@ -15,7 +15,7 @@ export const metadata = createSeoMetadata({
   description: "Read practical guides on GitHub repository analysis, AI code review, and repository security scanning workflows.",
   canonical: "/blog",
   ogImage: buildOgImageUrl("marketing", { variant: "blog" }),
-  ogTitle: "RepoMind Engineering Insights",
+  ogTitle: "RepoIQ Engineering Insights",
   ogDescription: "Practical guides for repository analysis, context-aware review, and security-first engineering.",
 });
 
@@ -28,7 +28,7 @@ export default async function BlogIndex() {
     { name: "Insights", path: "/blog" },
   ]);
   const itemListSchema = buildItemListStructuredData({
-    name: "RepoMind Insights",
+    name: "RepoIQ Insights",
     items: posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
   });
 
@@ -41,12 +41,12 @@ export default async function BlogIndex() {
       <div className="border-b border-white/5 bg-[#09090b]/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <Link href="/" className="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-500 bg-clip-text text-transparent">
-            RepoMind
+            RepoIQ
           </Link>
           <div className="flex gap-6 items-center">
             <Link href="/" className="text-sm text-zinc-400 hover:text-white transition-colors">Analyzer</Link>
             <Link href="/blog" className="text-sm text-white font-medium">Insights</Link>
-            <Link href="https://github.com/403errors/repomind" target="_blank" className="text-sm text-zinc-400 hover:text-white transition-colors">GitHub</Link>
+            <Link href="https://github.com/pateldhriti/repoiq" target="_blank" className="text-sm text-zinc-400 hover:text-white transition-colors">GitHub</Link>
           </div>
         </div>
       </div>

@@ -109,7 +109,7 @@ export async function GET() {
                             }}
                         >
                             <span>Powered by</span>
-                            <span style={{ color: '#a855f7', fontWeight: 600 }}>RepoMind AI</span>
+                            <span style={{ color: '#a855f7', fontWeight: 600 }}>RepoIQ AI</span>
                         </div>
                     </div>
                 </div>

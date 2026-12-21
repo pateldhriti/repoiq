@@ -41,7 +41,7 @@ export default function SeoLandingPage({ page }: SeoLandingPageProps) {
   const breadcrumbSchema = buildBreadcrumbStructuredData(breadcrumbItems);
   const faqSchema = buildFaqStructuredData(page.faq);
   const softwareSchema = buildSoftwareApplicationStructuredData({
-    name: `RepoMind ${page.title}`,
+    name: `RepoIQ ${page.title}`,
     description: page.metaDescription,
     path: `/${page.slug}`,
     featureList: page.sections.flatMap((section) => [

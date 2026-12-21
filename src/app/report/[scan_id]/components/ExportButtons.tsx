@@ -25,7 +25,7 @@ export function ExportButtons({ scan }: ExportButtonsProps) {
 
             let md = `# Security Scan Report: ${scan.owner}/${scan.repo}\n\n`;
             md += `**Generated:** ${date} at ${time}\n`;
-            md += `**Analyzer:** RepoMind Security Bot\n`;
+            md += `**Analyzer:** RepoIQ Security Bot\n`;
             md += `**Depth:** ${scan.depth === 'deep' ? 'Deep Analysis' : 'Quick Scan'}\n\n`;
             md += `---\n\n`;
 

@@ -58,7 +58,7 @@ export async function sendWelcomeEmail({
             {
                 from,
                 to: [to],
-                subject: "Welcome to RepoMind!",
+                subject: "Welcome to RepoIQ!",
                 react: WelcomeEmail({ username }),
                 tags: [
                     { name: "template", value: "welcome" },

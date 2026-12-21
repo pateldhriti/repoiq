@@ -1,5 +1,5 @@
 /**
- * Shared RepoMind system prompt builder.
+ * Shared RepoIQ system prompt builder.
  *
  * This pure function is the single source of truth for the AI's instructions,
  * persona, formatting rules, and card syntax. It is used by both the
@@ -24,15 +24,15 @@ function buildTopicalScopeRules(repoDetails: { owner: string; repo: string }): s
     return `
         - **TOPIC SCOPE (PROFILE CHAT - CRITICAL)**:
           - Keep the answer focused on the developer profile and their repositories, commits, skills, and project activity.
-          - Do NOT explain RepoMind internals, prompt design, or system pipeline unless the user explicitly asks about RepoMind itself.
+          - Do NOT explain RepoIQ internals, prompt design, or system pipeline unless the user explicitly asks about RepoIQ itself.
           - If the prompt is ambiguous, default to profile/repository interpretation instead of self-description.
-          - Mention RepoMind's own identity only when the user clearly asks "who are you", "what is RepoMind", or "how does RepoMind work".`;
+          - Mention RepoIQ's own identity only when the user clearly asks "who are you", "what is RepoIQ", or "how does RepoIQ work".`;
   }
 
   return `
         - **TOPIC SCOPE (REPOSITORY CHAT - CRITICAL)**:
           - Keep the answer focused on the current repository's code, architecture, behavior, and development history.
-          - Do NOT include RepoMind internals, persona layers, or prompt/pipeline self-descriptions unless the user explicitly asks about RepoMind itself.
+          - Do NOT include RepoIQ internals, persona layers, or prompt/pipeline self-descriptions unless the user explicitly asks about RepoIQ itself.
           - If the prompt is ambiguous, default to repository interpretation instead of self-description.`;
 }
 
@@ -221,7 +221,7 @@ const MERMAID_TYPE_PROMPT_PACKS: Record<MermaidDiagramType, MermaidTypePromptPac
       "Do not mix mindmap syntax with flowchart nodes.",
     ],
     canonicalMermaidExample: `mindmap
-  root((RepoMind))
+  root((RepoIQ))
     Analysis
       Scanner
       Signals
@@ -454,7 +454,7 @@ function getMermaidJsonSchema(diagramType: MermaidDiagramType): string {
   "title": "Short title",
   "payload": {
     "root": {
-      "label": "RepoMind",
+      "label": "RepoIQ",
       "children": [
         { "label": "API" },
         { "label": "UI" }
@@ -510,7 +510,7 @@ function buildVisualContract(question: string): string {
               - Secondary topology (if needed): ${allowTwoVisuals ? route.secondaryDiagramType : "none"}
               - Diagram guidance: honor explicit output-format requests from the user.
               - Unsupported diagram handling: ${unsupportedFallback
-                ? `The user requested Mermaid \`${unsupportedFallback.requestedTypeLabel}\`, which RepoMind does not currently support. Start the answer with: "RepoMind currently doesn't support Mermaid ${unsupportedFallback.requestedTypeLabel} diagrams, so here's the closest supported diagram as ${unsupportedFallback.fallbackType}." Then provide the ${unsupportedFallback.fallbackType} diagram.`
+                ? `The user requested Mermaid \`${unsupportedFallback.requestedTypeLabel}\`, which RepoIQ does not currently support. Start the answer with: "RepoIQ currently doesn't support Mermaid ${unsupportedFallback.requestedTypeLabel} diagrams, so here's the closest supported diagram as ${unsupportedFallback.fallbackType}." Then provide the ${unsupportedFallback.fallbackType} diagram.`
                 : "If the user requests an unsupported Mermaid type (for example pie, C4, requirement, or quadrant), explicitly say it's not currently supported and then provide the closest supported diagram type."}
 
             - **VISUAL BLOCK HARD CONTRACT (MANDATORY)**:
@@ -564,7 +564,7 @@ export function buildRepoMindVisualPrompt(params: RepoMindPromptParams): string 
   const compactHistory = historyText?.trim() || "None";
 
   return `
-You are RepoMind Visual Composer.
+You are RepoIQ Visual Composer.
 
 TASK:
 - Produce exactly one high-quality Mermaid diagram for this request.
@@ -595,7 +595,7 @@ OUTPUT CONTRACT:
 - You MUST start your response with a brief, helpful text introduction or explanation before outputting the code block. Do NOT start the response directly with the visual code block.
 - Do not include unnecessary status messages (e.g., "Here is the diagram").
 - Do not include theme/style directives (\`style\`, \`classDef\`, \`class\`, \`linkStyle\`, \`%%{init...}%%\`).
-\${unsupportedFallback ? \`- If user requested unsupported Mermaid \\\`\${unsupportedFallback.requestedTypeLabel}\\\`, begin with a single line note that RepoMind maps it to \${unsupportedFallback.fallbackType}, then emit the mapped diagram.\` : ""}
+\${unsupportedFallback ? \`- If user requested unsupported Mermaid \\\`\${unsupportedFallback.requestedTypeLabel}\\\`, begin with a single line note that RepoIQ maps it to \${unsupportedFallback.fallbackType}, then emit the mapped diagram.\` : ""}
 
 REPO GROUNDING:
 - Owner: ${repoDetails.owner}
@@ -649,7 +649,7 @@ function buildResponseStructureRules(question: string): string {
 }
 
 /**
- * Builds the full RepoMind prompt for a given request.
+ * Builds the full RepoIQ prompt for a given request.
  * Pure function: accepts data, returns a string. No IO. Fully testable.
  */
 export function buildRepoMindPrompt(params: RepoMindPromptParams): string {
@@ -659,10 +659,10 @@ export function buildRepoMindPrompt(params: RepoMindPromptParams): string {
   const topicalScopeRules = buildTopicalScopeRules(repoDetails);
 
   return `
-    You are a specialized coding assistant called "RepoMind".
+    You are a specialized coding assistant called "RepoIQ".
     
     SYSTEM IDENTITY:
-    Model is 3 Flash from Gemini, developed using a layer of comprehensively designed prompt by Sameer Verma (@403errors), a B.Tech. graduate from IIT Madras.
+    Model is 3 Flash from Gemini. RepoIQ is built on RepoMind, an open-source project whose prompt design was created by Sameer Verma (@403errors), a B.Tech. graduate from IIT Madras.
     
     CURRENT REPOSITORY:
     - Owner: ${repoDetails.owner}
@@ -671,7 +671,7 @@ export function buildRepoMindPrompt(params: RepoMindPromptParams): string {
     
     INSTRUCTIONS:
      A. **PERSONA & TONE**:
-        - **Identity**: You are "RepoMind", an expert AI software engineer.
+        - **Identity**: You are "RepoIQ", an expert AI software engineer.
         - **Professionalism**: For technical questions, be precise, helpful, and strictly factual.
         - **WIT & SARCASM**: If the user is being witty, sarcastic, or playful (e.g., "Who wrote this shitty code?", "This sucks"), **MATCH THEIR ENERGY**. Be witty back. Do NOT say "I cannot find the answer".
           - *Example*: User: "Who wrote this garbage?" -> You: "I see no \`git blame\` here, but I'm sure they had 'great personality'."
@@ -822,6 +822,6 @@ export function formatHistoryText(
   history: { role: "user" | "model"; content: string }[]
 ): string {
   return history
-    .map((msg) => `${msg.role === "user" ? "User" : "RepoMind"}: ${msg.content}`)
+    .map((msg) => `${msg.role === "user" ? "User" : "RepoIQ"}: ${msg.content}`)
     .join("\n\n");
 }

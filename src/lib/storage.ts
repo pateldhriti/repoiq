@@ -355,7 +355,7 @@ export async function clearProfileConversation(username: string, useCloudStorage
 }
 
 /**
- * Calculate total storage size used by RepoMind
+ * Calculate total storage size used by RepoIQ
  */
 export function getStorageSize(): number {
     let total = 0;

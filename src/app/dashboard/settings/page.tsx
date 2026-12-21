@@ -82,7 +82,7 @@ export default async function SettingsPage() {
                     <div className="space-y-6">
                         <div className="rounded-2xl bg-gradient-to-br from-purple-600/10 to-blue-600/10 border border-purple-600/20 p-6">
                             <h3 className="font-bold text-lg mb-2">Preferences</h3>
-                            <p className="text-sm text-zinc-400 mb-6">Customize your RepoMind experience.</p>
+                            <p className="text-sm text-zinc-400 mb-6">Customize your RepoIQ experience.</p>
                             <div className="space-y-4">
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm text-zinc-300">Dark Mode</span>

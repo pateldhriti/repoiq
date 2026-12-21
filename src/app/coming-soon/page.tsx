@@ -21,8 +21,8 @@ export async function generateMetadata({
   const title = label === "This feature" ? "Coming Soon" : `${label} Coming Soon`;
   const description = truncateMetaText(
     label === "This feature"
-      ? "This RepoMind page is under active development and will be available soon."
-      : `${label} is on the roadmap. RepoMind is actively building this experience.`,
+      ? "This RepoIQ page is under active development and will be available soon."
+      : `${label} is on the roadmap. RepoIQ is actively building this experience.`,
     180,
   );
 

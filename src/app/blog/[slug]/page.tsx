@@ -12,10 +12,17 @@ import { buildBlogPostingStructuredData, buildBreadcrumbStructuredData } from "@
 
 // Generates static params for all blog posts
 export async function generateStaticParams() {
-  const posts: BlogPost[] = await getPublishedPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  try {
+    const posts: BlogPost[] = await getPublishedPosts();
+    return posts.map((post) => ({
+      slug: post.slug,
+    }));
+  } catch (error) {
+    // Don't fail the whole build when the database is unreachable at build time:
+    // posts are still rendered on demand (dynamicParams defaults to true).
+    console.warn("[blog] Skipping static generation of blog posts:", error instanceof Error ? error.message : error);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -169,6 +176,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Hero Image */}
         <div className="relative rounded-3xl overflow-hidden mb-16 border border-white/5 shadow-2xl bg-zinc-900/50">
+            {/* eslint-disable-next-line @next/next/no-img-element -- blog images are uploaded to arbitrary blob hosts */}
             <img 
                 src={post.image} 
                 alt={post.title}

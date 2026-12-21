@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { formatReportCountdown, getReportExpiryState } from "@/app/report/report-expiry";
 import ShareButton from "./ShareButton";
 import { ExportButtons } from "./components/ExportButtons";
+import { useEscapeKey } from "@/lib/a11y";
 
 const severityConfig = {
     critical: { color: "text-red-500", bg: "bg-red-500/10", border: "border-red-500/20", icon: Flame },
@@ -365,6 +366,16 @@ export function ReportContent({
         setFalsePositiveReason("NOT_A_VULNERABILITY");
         setFalsePositiveDetails("");
     };
+
+    const closeDeepScanRepoModal = () => {
+        setShowDeepScanRepoModal(false);
+        setDeepScanRepoInput("");
+    };
+
+    // Keyboard users can dismiss modals with Escape, like clicking the backdrop.
+    useEscapeKey(showFixPromptModal, closeFixPromptModal);
+    useEscapeKey(showDeepScanRepoModal, closeDeepScanRepoModal);
+    useEscapeKey(Boolean(activeFalsePositiveView) && !isActiveFalsePositivePending, closeFalsePositiveModal);
 
     const openFalsePositiveModal = (view: ReportFindingView) => {
         setActiveFalsePositiveKey(`${view.fingerprint}:${view.index}`);
@@ -998,9 +1009,10 @@ export function ReportContent({
             </div>
 
             {showFixPromptModal && (
-                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[110] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Fix prompt">
                     <div
                         className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+                        aria-hidden="true"
                         onClick={closeFixPromptModal}
                     />
                     <div className="relative w-full max-w-3xl rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl">
@@ -1047,13 +1059,11 @@ export function ReportContent({
             )}
 
             {showDeepScanRepoModal && (
-                <div className="fixed inset-0 z-[115] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[115] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Deep scan another repository">
                     <div
                         className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-                        onClick={() => {
-                            setShowDeepScanRepoModal(false);
-                            setDeepScanRepoInput("");
-                        }}
+                        aria-hidden="true"
+                        onClick={closeDeepScanRepoModal}
                     />
                     <div className="relative w-full max-w-xl rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl">
                         <form
@@ -1084,6 +1094,8 @@ export function ReportContent({
                                     onChange={(event) => setDeepScanRepoInput(event.target.value)}
                                     placeholder="owner/repo or https://github.com/owner/repo"
                                     className="w-full rounded-xl border border-white/10 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/50 focus:outline-none"
+                                    // Focusing the only field when a dialog opens follows the WAI-ARIA dialog pattern.
+                                    // eslint-disable-next-line jsx-a11y/no-autofocus
                                     autoFocus
                                 />
                                 <p className="text-xs text-zinc-500">
@@ -1133,9 +1145,10 @@ export function ReportContent({
             )}
 
             {activeFalsePositiveView && (
-                <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[120] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Report false positive">
                     <div
                         className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+                        aria-hidden="true"
                         onClick={() => {
                             if (!isActiveFalsePositivePending) {
                                 closeFalsePositiveModal();

@@ -3,7 +3,6 @@
 <p align="center"><strong>AI code reasoning for GitHub repositories.</strong></p>
 
 <p align="center">
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License" /></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js" /></a>
   <a href="https://ai.google.dev/"><img src="https://img.shields.io/badge/Gemini-3.8_Flash-blue" alt="Gemini" /></a>
   <a href="https://github.com/pateldhriti/repoiq/actions/workflows/ci.yml"><img src="https://github.com/pateldhriti/repoiq/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -23,7 +22,6 @@ RepoIQ helps you understand public GitHub repositories and developer profiles. P
 - [Contributing](#contributing)
 - [Tech Stack](#tech-stack)
 - [Changelog](#changelog)
-- [License](#license)
 
 ## Features
 
